@@ -41,7 +41,7 @@ module.exports = async function handler(req, res) {
       name: nome,
       document: cpf,
       email: 'doador@coracaosolidario.org',
-      phone: telefone.replace(/\D/g, '') || '11000000000'
+      phone: (function(t){ var p=t.replace(/\D/g,''); if(p.length>11&&p.startsWith('55'))p=p.substring(2); return (p.length>=10&&p.length<=11)?p:'11000000000'; })(telefone)
     },
     item: {
       title: 'Doacao - Ajude o Nicolas - Coracao Solidario',
