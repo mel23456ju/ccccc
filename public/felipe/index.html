@@ -1,4 +1,4 @@
-Coracao Solidario<!DOCTYPE html>
+﻿Coracao Solidario<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -137,6 +137,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .funding-social-proof{color:var(--txt2);font-size:11px;line-height:1.3}
 .funding-social-proof strong{color:var(--azul-escuro);font-weight:800}
 </style>
+<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e+""]=+new Date,ttq._o=ttq._o||{},ttq._o[e+""]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load('DCMD50RC77UFOEGKQMO0');ttq.page()}(window,document,'ttq');</script>
 </head>
 <body>
 
@@ -230,12 +231,14 @@ function showStep(id){document.querySelectorAll('.m-step').forEach(function(s){s
 function irStep1(){showStep('step1')}
 function escolher(v,btn){valor=v;document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});if(btn)btn.classList.add('sel');var c=document.getElementById('customVal');if(c)c.value=''}
 function limparSel(){valor=null;document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')})}
-function gerarPix(){var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;var v=valor;if(cv>0)v=cv;if(!v||v<=0){alert('Selecione ou digite um valor.');return}if(v<1){alert('Valor minimo: R$ 1,00.');return}if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}valor=v;document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});document.getElementById('loading').style.display='flex';var params=new URLSearchParams(window.location.search);var utm='';['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){var val=params.get(k);if(val)utm+='&'+k+'='+encodeURIComponent(val)});var url='/api/felipe/gerarpix?amount='+valor+'&nome='+encodeURIComponent('Doador Anonimo')+'&telefone='+encodeURIComponent('+5511000000000')+utm;setTimeout(function(){window.location.href=url},600)}
+function gerarPix(){var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;var v=valor;if(cv>0)v=cv;if(!v||v<=0){alert('Selecione ou digite um valor.');return}if(v<1){alert('Valor minimo: R$ 1,00.');return}if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}valor=v;ttq.track('InitiateCheckout',{content_type:'product',content_id:'felipe',content_name:'Doacao Felipe',value:v,currency:'BRL'});document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});document.getElementById('loading').style.display='flex';var params=new URLSearchParams(window.location.search);var utm='';['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){var val=params.get(k);if(val)utm+='&'+k+'='+encodeURIComponent(val)});var url='/api/felipe/gerarpix?amount='+valor+'&nome='+encodeURIComponent('Doador Anonimo')+'&telefone='+encodeURIComponent('+5511000000000')+utm;setTimeout(function(){window.location.href=url},600)}
 document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('click',function(){var item=this.parentElement,resp=item.querySelector('.faq-a'),open=item.classList.contains('on');document.querySelectorAll('.faq-item.on').forEach(function(i){i.classList.remove('on');var r=i.querySelector('.faq-a');if(r)r.style.maxHeight='0'});if(!open&&resp){item.classList.add('on');resp.style.maxHeight=resp.scrollHeight+'px'}})});
 (function(){var dock=document.getElementById('dock'),hero=document.getElementById('btnHero');if(!dock||!hero)return;if('IntersectionObserver' in window)new IntersectionObserver(function(e){dock.classList.toggle('on',!e[0].isIntersecting)},{threshold:0}).observe(hero)})();
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+ttq.track('ViewContent',{content_type:'product',content_id:'felipe',content_name:'Doacao Felipe',currency:'BRL'});
+document.querySelectorAll('.cta.js-modal').forEach(function(b){b.addEventListener('click',function(){ttq.track('ClickButton',{content_type:'product',content_id:'felipe',content_name:'Doacao Felipe'})})});
 </script>
 </body>
 </html>
