@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -158,12 +158,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
           <div class="funding-main-row">
             <div class="funding-progress-circle" style="--progress: 15;" aria-hidden="true">
               <div class="funding-progress-circle-inner">
-                <span>15%</span>
+                <span id="metaPct">15%</span>
               </div>
             </div>
             <div class="funding-content">
               <div class="funding-topline">
-                <div class="funding-amount">R$ 74.870</div>
+                <div class="funding-amount" id="metaArrecadado">R$ 74.870</div>
                 <div class="funding-goal">arrecadados de<strong>R$ 500.000</strong></div>
               </div>
               <div class="funding-social-proof"><strong>952 pessoas</strong> ja ajudando a Fernanda</div>
@@ -172,11 +172,57 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         </div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR A FERNANDA &#x1F90D;</button>
-      <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para ajudar a Fernanda a vencer o cancer.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Como saberei que o dinheiro foi usado corretamente? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Publicamos atualizacoes com comprovantes de pagamento do hospital, notas fiscais de medicamentos e laudos medicos.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
     </div>
   </section>
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">A HISTORIA</span>
+    <h2>A descoberta e os desafios diarios</h2>
+    <div class="prose">
+      <p>Fui diagnosticada com <strong>Leucemia Mieloide Aguda (LMA)</strong>, uma doenca que exige tratamento rapido, intenso e continuo. Desde entao, tenho enfrentado uma rotina de internacoes, ciclos de quimioterapia, exames, transfusoes e periodos de imunidade muito baixa.</p>
+      <img src="https://www.futuroconstruir.online/fernanda/imagens/fernanda2.png" alt="Fernanda em tratamento">
+      <p><strong class="destaque">Sou viuva e tenho 3 filhos, nao posso morrer agora e deixa-los orfaos.</strong></p>
+      <p>Com o inicio do tratamento, precisei me afastar das minhas atividades profissionais. Essa pausa trouxe uma reducao significativa da minha renda justamente quando surgiram custos extraordinarios com o tratamento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2>O transplante de medula e a chance de vencer a doenca</h2>
+    <div class="prose">
+      <p>A Fernanda foi incluida na lista para <strong>transplante de medula ossea</strong>. A LMA exige acompanhamento constante, e cada etapa precisa acontecer no momento certo.</p>
+      <img src="https://www.futuroconstruir.online/fernanda/imagens/fernanda3.png" alt="A esperanca do transplante">
+      <p>Temos esperanca que logo ela sera contemplada e chamada para o tao aguardado transplante, garantindo que ela volte curada para os bracos de seus filhos.</p>
+    </div>
+    <button class="cta js-modal">&#x1F90D; QUERO AJUDAR A FERNANDA &#x1F90D;</button>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">TRANSPARENCIA</span>
+    <h2>Para onde vai cada real</h2>
+    <div class="prose"><p>R$ 500 mil para o transplante e todo o periodo de recuperacao:</p></div>
+    <div class="impacto-item"><div class="impacto-valor">Prioridade</div><div class="impacto-desc">Transplante de medula - custos diretos e preparatorios</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Medicacao</div><div class="impacto-desc">Remedios especiais nao fornecidos pelo SUS</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Saude</div><div class="impacto-desc">Exames continuos e monitoramento da imunidade</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Cuidado</div><div class="impacto-desc">Alimentacao especial pos-transplante</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Logistica</div><div class="impacto-desc">Deslocamentos frequentes ao hospital</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Lar</div><div class="impacto-desc">Sustento dos 3 filhos sem poder trabalhar</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <span class="tag">DUVIDAS</span>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Todo o valor e direcionado para custear as etapas do transplante, medicamentos, idas ao hospital e o sustento de seus 3 filhos.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para atingir a meta de R$ 500 mil.</div></div></div>
+    <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo e garantia do futuro de seus tres filhos.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX.</div></div></div>
+  </div>
+</section>
 </main>
 
 <footer class="ft">
@@ -237,6 +283,7 @@ document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+(function(){var META_OBJETIVO=500000;var META_ATUAL=74870;var pct=15;var circle=document.querySelector('.funding-progress-circle');var pctEl=document.getElementById('metaPct');var arrEl=document.getElementById('metaArrecadado');var animou=false;function animaMeta(){if(animou)return;animou=true;if(circle)circle.style.setProperty('--progress',0);if(pctEl)pctEl.textContent='0%';if(arrEl)arrEl.textContent='R$ 0';var dur=1800,start=null;function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);var ease=1-Math.pow(1-p,4);var currentPct=Math.round(pct*ease);if(pctEl)pctEl.textContent=currentPct+'%';if(circle)circle.style.setProperty('--progress',currentPct);if(arrEl)arrEl.textContent='R$ '+Math.round(META_ATUAL*ease).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}var metaCard=document.querySelector('.funding-strip');if(metaCard&&'IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animaMeta();obs.disconnect();}});},{threshold:.2});obs.observe(metaCard);}else{animaMeta();}})();
 ttq.track('ViewContent',{content_type:'product',content_id:'fernanda',content_name:'Doacao Fernanda',currency:'BRL'});
 document.querySelectorAll('.cta.js-modal').forEach(function(b){b.addEventListener('click',function(){ttq.track('ClickButton',{content_type:'product',content_id:'fernanda',content_name:'Doacao Fernanda'})})});
 </script>

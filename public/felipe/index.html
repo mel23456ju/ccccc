@@ -1,4 +1,4 @@
-﻿Coracao Solidario<!DOCTYPE html>
+Coracao Solidario<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -158,12 +158,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
           <div class="funding-main-row">
             <div class="funding-progress-circle" style="--progress: 7;" aria-hidden="true">
               <div class="funding-progress-circle-inner">
-                <span>7%</span>
+                <span id="metaPct">7%</span>
               </div>
             </div>
             <div class="funding-content">
               <div class="funding-topline">
-                <div class="funding-amount">R$ 8.430</div>
+                <div class="funding-amount" id="metaArrecadado">R$ 8.430</div>
                 <div class="funding-goal">arrecadados de<strong>R$ 120.000</strong></div>
               </div>
               <div class="funding-social-proof"><strong>131 pessoas</strong> ja ajudando o Felipe</div>
@@ -172,11 +172,55 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         </div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR O FELIPE &#x1F90D;</button>
-      <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para ajudar o Felipe.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Como saberei que o dinheiro foi usado corretamente? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Publicamos atualizacoes com comprovantes de compra de medicamentos e laudos medicos.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
     </div>
   </section>
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">A HISTORIA</span>
+    <h2>A rotina de dor do Felipe</h2>
+    <div class="prose">
+      <p>O Felipe tem apenas <strong>6 anos</strong> e sofre de <strong>dermatite atopica grave</strong>. Ele ja teve quatro internacoes hospitalares em tres meses. A pele se abre em feridas, ele se coca ate sangrar e enfrenta bullying na escola.</p>
+      <img src="imagens/felipe-banner.jpg" alt="Felipe">
+      <p>Nathallya, sua mae, e solteira e luta sozinha para cuidar do filho. Ela conta que os dias sao de muito sofrimento: <strong>"Meu filho chora de dor todos os dias. A pele dele se abre e ele nao consegue nem dormir."</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2>O tratamento que pode mudar tudo</h2>
+    <div class="prose">
+      <p>O medicamento que pode controlar as crises do Felipe chama-se <strong>dupilumab (Dupilumabe)</strong>. Porem, o custo e de aproximadamente <strong>R$ 10 mil por mes</strong>.</p>
+      <p>O pedido pelo SUS foi negado. Comprar por conta propria e impossivel para a familia. Sem o medicamento, o Felipe continua usando tratamentos alternativos que podem prejudicar seus rins e figado a longo prazo.</p>
+      <div class="citacao">"Ja tentei tudo. Ja pedi ajuda para todo mundo. Meu filho precisa desse remedio para ter uma vida normal."<strong>Nathallya, mae do Felipe</strong></div>
+    </div>
+    <button class="cta js-modal">&#x1F90D; QUERO AJUDAR O FELIPE &#x1F90D;</button>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">TRANSPARENCIA</span>
+    <h2>Para onde vai cada real</h2>
+    <div class="prose"><p>R$ 120 mil para 1 ano completo de tratamento:</p></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 25</div><div class="impacto-desc">Curativos especiais e faixas dermatologicas</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 50</div><div class="impacto-desc">Pomadas e hidratantes de uso continuo</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 100</div><div class="impacto-desc">Consultas e exames dermatologicos</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 200</div><div class="impacto-desc">Contribui para o tratamento continuo</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 500</div><div class="impacto-desc">Aproxima o Felipe das doses de dupilumab</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <span class="tag">DUVIDAS</span>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para compra do medicamento dupilumab, curativos, pomadas e consultas medicas do Felipe.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Qualquer valor faz diferenca quando unido a outras doacoes.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Como saberei que o dinheiro foi usado corretamente? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Publicamos atualizacoes com comprovantes de compra de medicamentos e laudos medicos.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
+  </div>
+</section>
 </main>
 
 <footer class="ft">
@@ -237,6 +281,7 @@ document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+(function(){var META_OBJETIVO=120000;var META_ATUAL=8430;var pct=7;var circle=document.querySelector('.funding-progress-circle');var pctEl=document.getElementById('metaPct');var arrEl=document.getElementById('metaArrecadado');var animou=false;function animaMeta(){if(animou)return;animou=true;if(circle)circle.style.setProperty('--progress',0);if(pctEl)pctEl.textContent='0%';if(arrEl)arrEl.textContent='R$ 0';var dur=1800,start=null;function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);var ease=1-Math.pow(1-p,4);var currentPct=Math.round(pct*ease);if(pctEl)pctEl.textContent=currentPct+'%';if(circle)circle.style.setProperty('--progress',currentPct);if(arrEl)arrEl.textContent='R$ '+Math.round(META_ATUAL*ease).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}var metaCard=document.querySelector('.funding-strip');if(metaCard&&'IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animaMeta();obs.disconnect();}});},{threshold:.2});obs.observe(metaCard);}else{animaMeta();}})();
 ttq.track('ViewContent',{content_type:'product',content_id:'felipe',content_name:'Doacao Felipe',currency:'BRL'});
 document.querySelectorAll('.cta.js-modal').forEach(function(b){b.addEventListener('click',function(){ttq.track('ClickButton',{content_type:'product',content_id:'felipe',content_name:'Doacao Felipe'})})});
 </script>

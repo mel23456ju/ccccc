@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -179,12 +179,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
           <div class="funding-main-row">
             <div class="funding-progress-circle" style="--progress: 8;" aria-hidden="true">
               <div class="funding-progress-circle-inner">
-                <span>8%</span>
+                <span id="metaPct">8%</span>
               </div>
             </div>
             <div class="funding-content">
               <div class="funding-topline">
-                <div class="funding-amount">R$ 12.580</div>
+                <div class="funding-amount" id="metaArrecadado">R$ 12.580</div>
                 <div class="funding-goal">arrecadados de<strong>R$ 150.000</strong></div>
               </div>
               <div class="funding-social-proof"><strong>287 pessoas</strong> ja ajudando o Guilherme</div>
@@ -193,11 +193,56 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         </div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR O GUILHERME &#x1F90D;</button>
-      <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para atingir a meta.</div></div></div>
-      <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo, cirurgias reconstrutivas e acompanhamento medico continuo.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
     </div>
   </section>
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">A HISTORIA</span>
+    <h2>A pele que se desfaz a cada toque</h2>
+    <div class="prose">
+      <p>O Guilherme tem apenas <strong>9 anos</strong> e sofre de <strong>Epidermolise Bolhosa</strong>, uma doenca rara que faz a pele se soltar ao menor contato. Cada abraco, cada brincadeira, cada dia e um risco.</p>
+      <img src="imagens/guilherme1.jpg" alt="Guilherme">
+      <p><strong class="destaque">A pele dele e tao fragil que ate o atrito de um lencol pode causar bolhas e feridas abertas.</strong></p>
+      <p>Os curativos precisam ser trocados diariamente, um processo doloroso que pode levar horas. A mae dele dedica o dia inteiro aos cuidados do filho.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2>O dia a dia do Guilherme</h2>
+    <div class="prose">
+      <p>Mesmo com tanta dor, o Guilherme tenta viver como uma crianca normal. Ele sonha em brincar sem medo, em poder correr sem que a pele se abra.</p>
+      <p>O tratamento envolve <strong>curativos especiais importados, pomadas de alto custo, consultas com especialistas e cirurgias reconstrutivas</strong> que o SUS nao cobre integralmente.</p>
+      <div class="citacao">"Meu filho e um guerreiro. Ele acorda todo dia com dor, mas ainda assim tenta sorrir. Preciso dar a ele a chance de uma vida melhor."<strong>Mae do Guilherme</strong></div>
+    </div>
+    <button class="cta js-modal">&#x1F90D; QUERO AJUDAR O GUILHERME &#x1F90D;</button>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">TRANSPARENCIA</span>
+    <h2>Para onde vai cada real</h2>
+    <div class="prose"><p>R$ 150 mil para curativos, cirurgias e acompanhamento de longo prazo:</p></div>
+    <div class="impacto-item"><div class="impacto-valor">Curativos</div><div class="impacto-desc">Curativos especiais importados trocados diariamente</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Pomadas</div><div class="impacto-desc">Cremes e pomadas cicatrizantes de alto custo</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Cirurgias</div><div class="impacto-desc">Procedimentos reconstrutivos e corretivos</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Especialistas</div><div class="impacto-desc">Consultas com dermatologistas e cirurgioes</div></div>
+    <div class="impacto-item"><div class="impacto-valor">Nutricao</div><div class="impacto-desc">Alimentacao especial para cicatrizacao</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <span class="tag">DUVIDAS</span>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para curativos, medicamentos, cirurgias e acompanhamento medico do Guilherme.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para atingir a meta.</div></div></div>
+    <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo, cirurgias reconstrutivas e acompanhamento medico continuo.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
+  </div>
+</section>
 </main>
 
 <footer class="ft">
@@ -278,6 +323,7 @@ document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+(function(){var META_OBJETIVO=150000;var META_ATUAL=12580;var pct=8;var circle=document.querySelector('.funding-progress-circle');var pctEl=document.getElementById('metaPct');var arrEl=document.getElementById('metaArrecadado');var animou=false;function animaMeta(){if(animou)return;animou=true;if(circle)circle.style.setProperty('--progress',0);if(pctEl)pctEl.textContent='0%';if(arrEl)arrEl.textContent='R$ 0';var dur=1800,start=null;function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);var ease=1-Math.pow(1-p,4);var currentPct=Math.round(pct*ease);if(pctEl)pctEl.textContent=currentPct+'%';if(circle)circle.style.setProperty('--progress',currentPct);if(arrEl)arrEl.textContent='R$ '+Math.round(META_ATUAL*ease).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}var metaCard=document.querySelector('.funding-strip');if(metaCard&&'IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animaMeta();obs.disconnect();}});},{threshold:.2});obs.observe(metaCard);}else{animaMeta();}})();
 ttq.track('ViewContent',{content_type:'product',content_id:'guilherme',content_name:'Doacao Guilherme',currency:'BRL'});
 document.querySelectorAll('.cta.js-modal').forEach(function(b){b.addEventListener('click',function(){ttq.track('ClickButton',{content_type:'product',content_id:'guilherme',content_name:'Doacao Guilherme'})})});
 </script>

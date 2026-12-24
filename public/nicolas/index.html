@@ -159,12 +159,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
           <div class="funding-main-row">
             <div class="funding-progress-circle" style="--progress: 8;" aria-hidden="true">
               <div class="funding-progress-circle-inner">
-                <span>8%</span>
+                <span id="metaPct">8%</span>
               </div>
             </div>
             <div class="funding-content">
               <div class="funding-topline">
-                <div class="funding-amount">R$ 16.340</div>
+                <div class="funding-amount" id="metaArrecadado">R$ 16.340</div>
                 <div class="funding-goal">arrecadados de<strong>R$ 200.000</strong></div>
               </div>
               <div class="funding-social-proof"><strong>324 pessoas</strong> ja ajudando o Nicolas</div>
@@ -173,11 +173,65 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         </div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR O NICOLAS &#x1F90D;</button>
-      <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Toda doacao conta e aproxima o Nicolas da meta.</div></div></div>
-      <div class="faq-item"><button class="faq-q">E se ultrapassar a meta? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O excedente sera reservado para cuidados de longo prazo e acompanhamento medico do Nicolas.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
     </div>
   </section>
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">A HISTORIA</span>
+    <h2>Ele sorri mesmo quando o risco chega perto</h2>
+    <div class="prose">
+      <p>O Nicolas tem apenas <strong>3 aninhos</strong>. Desde bebe, ele precisou enfrentar consultas, exames, curativos e cirurgias, sempre com a sombra da <strong>sindrome da banda amniotica</strong> no cranio e na face.</p>
+      <img src="https://www.futuroconstruir.online/nicolas/imagens/nicolas2.webp" alt="Nicolas">
+      <p>A condicao mexeu na formacao do cranio e da face e vem aumentando o risco de infeccao, falta de ar e liquido no cerebro.</p>
+      <p class="destaque">O prazo para a familia e curto: sem a cirurgia, o dano pode se tornar irreversivel e levar a morte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2>A crise fez a mae achar que ia perder o filho</h2>
+    <div class="prose">
+      <p>Na ultima crise, a regiao do cranio inflamou e a febre foi tao forte que o Nicolas chegou a desmaiar no colo da mae.</p>
+      <img src="https://www.futuroconstruir.online/nicolas/imagens/nicolas3.webp" alt="Nicolas no hospital">
+      <img src="https://www.futuroconstruir.online/nicolas/imagens/nicolas4.webp" alt="Nicolas em recuperacao">
+      <p>A familia ja tentou de tudo: remedios, viagens e o que estava ao alcance, mas o custo da cirurgia ficou muito acima do que eles conseguem pagar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <h2>Ele ainda tenta viver como crianca</h2>
+    <div class="prose">
+      <p>Mesmo com dor e limitacoes, o Nicolas ainda brinca, ri e abraca. A chance de operar e a chance de ele continuar crescendo.</p>
+      <img src="https://www.futuroconstruir.online/nicolas/imagens/nicolas5.webp" alt="Nicolas brincando">
+      <img src="https://www.futuroconstruir.online/nicolas/imagens/nicolas6.webp" alt="Nicolas sorrindo">
+    </div>
+    <button class="cta js-modal">&#x1F90D; QUERO AJUDAR O NICOLAS &#x1F90D;</button>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2>Cada ajuda compra tempo e esperanca</h2>
+    <div class="prose">
+      <p>A mae do Nicolas pede: que ele nao perca a vida que ainda esta vivendo. Um pouco de cada um ja muda tudo. <strong>100% do valor vai direto para o tratamento.</strong></p>
+      <img src="https://www.futuroconstruir.online/nicolas/imagens/nicolas7.webp" alt="Nicolas com a familia">
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">DUVIDAS</span>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para a cirurgia, medicamentos, internacao e cuidados do Nicolas.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para atingir a meta.</div></div></div>
+    <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo e acompanhamento medico.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX.</div></div></div>
+  </div>
+</section>
 </main>
 
 <footer class="ft">
@@ -238,6 +292,7 @@ document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+(function(){var META_OBJETIVO=200000;var META_ATUAL=16340;var pct=8;var circle=document.querySelector('.funding-progress-circle');var pctEl=document.getElementById('metaPct');var arrEl=document.getElementById('metaArrecadado');var animou=false;function animaMeta(){if(animou)return;animou=true;if(circle)circle.style.setProperty('--progress',0);if(pctEl)pctEl.textContent='0%';if(arrEl)arrEl.textContent='R$ 0';var dur=1800,start=null;function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);var ease=1-Math.pow(1-p,4);var currentPct=Math.round(pct*ease);if(pctEl)pctEl.textContent=currentPct+'%';if(circle)circle.style.setProperty('--progress',currentPct);if(arrEl)arrEl.textContent='R$ '+Math.round(META_ATUAL*ease).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}var metaCard=document.querySelector('.funding-strip');if(metaCard&&'IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animaMeta();obs.disconnect();}});},{threshold:.2});obs.observe(metaCard);}else{animaMeta();}})();
 ttq.track('ViewContent',{content_type:'product',content_id:'nicolas',content_name:'Doacao Nicolas',currency:'BRL'});
 document.querySelectorAll('.cta.js-modal').forEach(function(b){b.addEventListener('click',function(){ttq.track('ClickButton',{content_type:'product',content_id:'nicolas',content_name:'Doacao Nicolas'})})});
 </script>

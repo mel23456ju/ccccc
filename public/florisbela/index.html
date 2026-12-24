@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -135,12 +135,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
           <div class="funding-main-row">
             <div class="funding-progress-circle" style="--progress: 7;" aria-hidden="true">
               <div class="funding-progress-circle-inner">
-                <span>7%</span>
+                <span id="metaPct">7%</span>
               </div>
             </div>
             <div class="funding-content">
               <div class="funding-topline">
-                <div class="funding-amount">R$ 3.584</div>
+                <div class="funding-amount" id="metaArrecadado">R$ 3.584</div>
                 <div class="funding-goal">arrecadados de<strong>R$ 50.000</strong></div>
               </div>
               <div class="funding-social-proof"><strong>6 anos</strong> cuidando de <strong>30 idosos</strong></div>
@@ -149,11 +149,68 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         </div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR OS IDOSOS &#x1F90D;</button>
-      <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para manter o lar funcionando e os idosos seguros.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Como saberei que o dinheiro foi usado corretamente? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Publicamos atualizacoes com fotos, notas fiscais e relatorios de como os recursos foram utilizados.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
     </div>
   </section>
+<section class="sec">
+  <div class="w">
+    <div style="position:relative;border-radius:var(--raio);overflow:hidden;margin-bottom:1rem">
+      <video controls playsinline preload="metadata" poster="https://www.futuroconstruir.online/florisbela/images/video_thumb.jpg" style="width:100%;border-radius:var(--raio)">
+        <source src="https://www.futuroconstruir.online/florisbela/vsl_florisbela.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">A HISTORIA</span>
+    <h2>Conheca o Florisbela Casa de Repouso</h2>
+    <div class="prose">
+      <p>Uma historia que comecou com uma promessa e hoje se transforma em <strong>cuidado diario para dezenas de idosos</strong>.</p>
+      <img src="https://www.futuroconstruir.online/florisbela/images/flor/conheca.png" alt="Florisbela Casa de Repouso">
+      <div class="citacao">"Com a sua ajuda, podemos melhorar a casa, ampliar a equipe e acolher ainda mais idosos."</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2>A rotina de cuidado</h2>
+    <div class="prose">
+      <p>No Florisbela, cada dia envolve alimentacao, higiene, medicacao, acompanhamento de saude, convivencia e atencao constante as necessidades dos idosos.</p>
+      <img src="https://www.futuroconstruir.online/florisbela/images/flor/1.png" alt="Cuidado diario">
+      <p>As doacoes ajudam a manter uma rotina segura e acolhedora para <strong>cerca de 30 idosos</strong>, muitos deles dependentes de assistencia diaria para viver com conforto e dignidade.</p>
+      <img src="https://www.futuroconstruir.online/florisbela/images/flor/2.png" alt="Idosos do Florisbela">
+      <p>Cada contribuicao se transforma em alimento, medicamentos, materiais de higiene, contas basicas e manutencao do espaco que eles chamam de lar.</p>
+      <img src="https://www.futuroconstruir.online/florisbela/images/flor/3.png" alt="Atividades no Florisbela">
+    </div>
+    <button class="cta js-modal">&#x1F90D; QUERO AJUDAR OS IDOSOS &#x1F90D;</button>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="w">
+    <span class="tag">TRANSPARENCIA</span>
+    <h2>Como voce pode fazer a diferenca</h2>
+    <div class="prose"><p>Cada valor ajuda o Florisbela a manter cuidado, seguranca e dignidade para cerca de 30 idosos:</p></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 25</div><div class="impacto-desc">Contribui com alimentacao e itens basicos</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 50</div><div class="impacto-desc">Ajuda com materiais de higiene e limpeza</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 100</div><div class="impacto-desc">Apoia na compra de medicamentos</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 200</div><div class="impacto-desc">Contribui com contas basicas (agua, luz)</div></div>
+    <div class="impacto-item"><div class="impacto-valor">R$ 500</div><div class="impacto-desc">Apoia manutencao e melhorias no espaco</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <span class="tag">DUVIDAS</span>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para alimentacao, medicamentos, higiene, contas e manutencao da Casa de Repouso Florisbela.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca. Nao importa o valor, sua ajuda muda vidas.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Quantos idosos sao atendidos? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O Florisbela acolhe cerca de 30 idosos, muitos deles dependentes de assistencia diaria.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX.</div></div></div>
+  </div>
+</section>
 </main>
 
 <footer class="ft">
@@ -214,6 +271,7 @@ document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+(function(){var META_OBJETIVO=50000;var META_ATUAL=3584;var pct=7;var circle=document.querySelector('.funding-progress-circle');var pctEl=document.getElementById('metaPct');var arrEl=document.getElementById('metaArrecadado');var animou=false;function animaMeta(){if(animou)return;animou=true;if(circle)circle.style.setProperty('--progress',0);if(pctEl)pctEl.textContent='0%';if(arrEl)arrEl.textContent='R$ 0';var dur=1800,start=null;function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);var ease=1-Math.pow(1-p,4);var currentPct=Math.round(pct*ease);if(pctEl)pctEl.textContent=currentPct+'%';if(circle)circle.style.setProperty('--progress',currentPct);if(arrEl)arrEl.textContent='R$ '+Math.round(META_ATUAL*ease).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}var metaCard=document.querySelector('.funding-strip');if(metaCard&&'IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animaMeta();obs.disconnect();}});},{threshold:.2});obs.observe(metaCard);}else{animaMeta();}})();
 ttq.track('ViewContent',{content_type:'product',content_id:'florisbela',content_name:'Doacao Florisbela',currency:'BRL'});
 document.querySelectorAll('.cta.js-modal').forEach(function(b){b.addEventListener('click',function(){ttq.track('ClickButton',{content_type:'product',content_id:'florisbela',content_name:'Doacao Florisbela'})})});
 </script>
