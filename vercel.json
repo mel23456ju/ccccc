@@ -1,1 +1,17 @@
-{"version":2,"routes":[{"src":"/nicolas$","dest":"/public/nicolas/index.html"},{"src":"/nicolas/(.*)","dest":"/public/nicolas/$1"},{"src":"/felipe$","dest":"/public/felipe/index.html"},{"src":"/felipe/(.*)","dest":"/public/felipe/$1"},{"src":"/guilherme$","dest":"/public/guilherme/index.html"},{"src":"/guilherme/(.*)","dest":"/public/guilherme/$1"}]}
+{
+  "version": 2,
+  "routes": [
+    { "src": "/nicolas$", "dest": "/public/nicolas/index.html" },
+    { "src": "/nicolas/(.*)", "dest": "/public/nicolas/$1" },
+    { "src": "/felipe$", "dest": "/public/felipe/index.html" },
+    { "src": "/felipe/(.*)", "dest": "/public/felipe/$1" },
+    { "src": "/guilherme$", "dest": "/public/guilherme/index.html" },
+    { "src": "/guilherme/(.*)", "dest": "/public/guilherme/$1" },
+    { "src": "/fernanda$", "dest": "/public/fernanda/index.html" },
+    { "src": "/fernanda/(.*)", "dest": "/public/fernanda/$1" },
+    { "src": "/vitoria$", "dest": "/public/vitoria/index.html" },
+    { "src": "/vitoria/(.*)", "dest": "/public/vitoria/$1" },
+    { "src": "/florisbela$", "dest": "/public/florisbela/index.html" },
+    { "src": "/florisbela/(.*)", "dest": "/public/florisbela/$1" }
+  ]
+}
