@@ -98,6 +98,21 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .dock.on{transform:translateY(0)}
 .dock-in{max-width:460px;margin:0 auto}
 @media(max-width:480px){.hd-in{padding:0 .8rem}.hero{padding:18px 0 24px}}
+.funding-strip{position:relative;z-index:3;margin-top:14px}
+.funding-strip-inner{position:relative;overflow:hidden;padding:12px 14px;border:1px solid var(--borda);border-radius:16px;background:#fff;box-shadow:0 6px 16px rgba(0,51,102,.05)}
+.funding-strip-inner::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--azul)}
+.funding-main-row{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:10px}
+.funding-progress-circle{--progress:0;--size:50px;--track:#edf2f5;--fill-a:var(--amarelo);--fill-b:var(--azul);position:relative;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;background:conic-gradient(from -90deg,var(--fill-a) 0%,var(--fill-b) calc(var(--progress) * 1%),var(--track) calc(var(--progress) * 1%),var(--track) 100%)}
+.funding-progress-circle::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.funding-progress-circle-inner{position:relative;z-index:1;display:grid;place-items:center;text-align:center}
+.funding-progress-circle-inner span{color:var(--azul-escuro);font-size:14px;font-weight:900;line-height:1}
+.funding-content{display:flex;flex-direction:column;gap:5px;min-width:0}
+.funding-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.funding-amount{color:var(--azul);font-size:27px;font-weight:900;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.funding-goal{padding-top:2px;color:var(--txt2);font-size:11px;line-height:1.22;text-align:left;white-space:nowrap}
+.funding-goal strong{display:block;margin-top:1px;color:var(--azul-escuro);font-weight:800}
+.funding-social-proof{color:var(--txt2);font-size:11px;line-height:1.3}
+.funding-social-proof strong{color:var(--azul-escuro);font-weight:800}
 </style>
 </head>
 <body>
@@ -114,66 +129,25 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     <div class="w">
       <h1>30 idosos podem ficar sem um lar<span>Nao deixe isso acontecer!</span></h1>
       <img src="https://www.futuroconstruir.online/florisbela/images/flor/conheca.png" alt="Florisbela Casa de Repouso" class="hero-img">
-      <div class="meta">
-        <div>
-          <div class="meta-num" id="metaVal">R$ 3.584</div>
-          <div class="meta-social"><b>6 anos</b> cuidando de <b>30 idosos</b></div>
+      <div class="funding-strip">
+        <div class="funding-strip-inner">
+          <div class="funding-main-row">
+            <div class="funding-progress-circle" style="--progress: 7;" aria-hidden="true">
+              <div class="funding-progress-circle-inner">
+                <span>7%</span>
+              </div>
+            </div>
+            <div class="funding-content">
+              <div class="funding-topline">
+                <div class="funding-amount">R$ 3.584</div>
+                <div class="funding-goal">arrecadados de<strong>R$ 50.000</strong></div>
+              </div>
+              <div class="funding-social-proof"><strong>6 anos</strong> cuidando de <strong>30 idosos</strong></div>
+            </div>
+          </div>
         </div>
-        <div class="meta-info">arrecadados de<strong>R$ 50.000</strong></div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR OS IDOSOS &#x1F90D;</button>
-    </div>
-  </section>
-
-  <section class="sec sec-alt">
-    <div class="w">
-      <span class="tag">A HISTORIA</span>
-      <h2>Florisbela: 6 anos de amor e cuidado com quem mais precisa</h2>
-      <div class="prose">
-        <p>O <strong>Florisbela Casa de Repouso</strong>, localizado em Belford Roxo - RJ, nasceu de um ato de amor. Apos sua mae sofrer um aneurisma e precisar de cuidados especiais, a fundadora decidiu criar um espaco onde idosos pudessem ser tratados com <strong>dignidade e carinho</strong>.</p>
-        <p>Ha <strong>6 anos</strong>, o Florisbela acolhe cerca de <strong>30 idosos</strong> que nao tem para onde ir. Muitos foram abandonados pela familia, outros nao tem condicoes financeiras para custear um lar.</p>
-        <img src="https://www.futuroconstruir.online/florisbela/images/flor/1.png" alt="Idosos no Florisbela">
-        <p class="destaque">Sem ajuda, esses 30 idosos podem ficar sem um teto, sem comida e sem os cuidados que precisam para viver com dignidade.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="w">
-      <h2>A situacao e urgente e cada dia conta</h2>
-      <div class="prose">
-        <p>Manter uma casa de repouso com 30 idosos e extremamente caro. Sao gastos com <strong>alimentacao, medicamentos, fraldas geriatricas, materiais de higiene, contas de agua e luz</strong>, alem dos salarios dos cuidadores.</p>
-        <p>O Florisbela enfrenta dificuldades financeiras serias e precisa de ajuda para continuar funcionando. Sem doacoes, o lar corre o risco de fechar as portas.</p>
-        <img src="https://www.futuroconstruir.online/florisbela/images/flor/2.png" alt="Cuidados no Florisbela">
-        <div class="citacao">
-          "Cada idoso aqui tem uma historia. Eles merecem terminar seus dias com dignidade, com um teto sobre a cabeca e alguem que se importa. Nao podemos deixar isso acabar."
-          <strong>- Fundadora do Florisbela</strong>
-        </div>
-        <img src="https://www.futuroconstruir.online/florisbela/images/flor/3.png" alt="Atividades no Florisbela">
-      </div>
-      <button class="cta js-modal">&#x1F90D; QUERO AJUDAR AGORA &#x1F90D;</button>
-    </div>
-  </section>
-
-  <section class="sec sec-alt">
-    <div class="w">
-      <span class="tag">TRANSPARENCIA</span>
-      <h2>Veja como sua doacao ajuda os idosos</h2>
-      <div class="impacto-item"><div class="impacto-valor">Alimentacao</div><div class="impacto-desc">Refeicoes diarias nutritivas e adequadas para os 30 idosos do lar.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">Medicamentos</div><div class="impacto-desc">Remedios de uso continuo essenciais para a saude dos moradores.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">Higiene</div><div class="impacto-desc">Fraldas geriatricas, materiais de higiene pessoal e produtos de limpeza.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">Cuidadores</div><div class="impacto-desc">Salarios da equipe de cuidadores que acompanham os idosos 24 horas.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">Contas</div><div class="impacto-desc">Agua, luz, gas e manutencao do espaco para manter o lar funcionando.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">Reformas</div><div class="impacto-desc">Melhorias na estrutura do lar para garantir seguranca e conforto aos idosos.</div></div>
-      <button class="cta js-modal">&#x1F90D; QUERO AJUDAR OS IDOSOS &#x1F90D;</button>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="w">
-      <span class="tag">DUVIDAS</span>
-      <h2>Perguntas Frequentes</h2>
-      <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para alimentacao, medicamentos, higiene, cuidadores e manutencao do Florisbela Casa de Repouso.</div></div></div>
       <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para manter o lar funcionando e os idosos seguros.</div></div></div>
       <div class="faq-item"><button class="faq-q">Como saberei que o dinheiro foi usado corretamente? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Publicamos atualizacoes com fotos, notas fiscais e relatorios de como os recursos foram utilizados.</div></div></div>
       <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>

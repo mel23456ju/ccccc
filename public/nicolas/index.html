@@ -122,6 +122,21 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .dock.on{transform:translateY(0)}
 .dock-in{max-width:460px;margin:0 auto}
 @media(max-width:480px){.hd-in{padding:0 .8rem}.hero{padding:18px 0 24px}}
+.funding-strip{position:relative;z-index:3;margin-top:14px}
+.funding-strip-inner{position:relative;overflow:hidden;padding:12px 14px;border:1px solid var(--borda);border-radius:16px;background:#fff;box-shadow:0 6px 16px rgba(0,51,102,.05)}
+.funding-strip-inner::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--azul)}
+.funding-main-row{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:10px}
+.funding-progress-circle{--progress:0;--size:50px;--track:#edf2f5;--fill-a:var(--amarelo);--fill-b:var(--azul);position:relative;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;background:conic-gradient(from -90deg,var(--fill-a) 0%,var(--fill-b) calc(var(--progress) * 1%),var(--track) calc(var(--progress) * 1%),var(--track) 100%)}
+.funding-progress-circle::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.funding-progress-circle-inner{position:relative;z-index:1;display:grid;place-items:center;text-align:center}
+.funding-progress-circle-inner span{color:var(--azul-escuro);font-size:14px;font-weight:900;line-height:1}
+.funding-content{display:flex;flex-direction:column;gap:5px;min-width:0}
+.funding-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.funding-amount{color:var(--azul);font-size:27px;font-weight:900;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.funding-goal{padding-top:2px;color:var(--txt2);font-size:11px;line-height:1.22;text-align:left;white-space:nowrap}
+.funding-goal strong{display:block;margin-top:1px;color:var(--azul-escuro);font-weight:800}
+.funding-social-proof{color:var(--txt2);font-size:11px;line-height:1.3}
+.funding-social-proof strong{color:var(--azul-escuro);font-weight:800}
 </style>
 </head>
 <body>
@@ -138,87 +153,25 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     <div class="w">
       <h1>Uma cirurgia separa o Nicolas da morte<span>Ele tem apenas 3 anos</span></h1>
       <img src="imagens/nicolas1.webp" alt="Nicolas, 3 anos" class="hero-img">
-      <div class="meta">
-        <div>
-          <div class="meta-num" id="metaVal">R$ 16.340</div>
-          <div class="meta-social"><b>324 pessoas</b> ja ajudando o Nicolas</div>
+      <div class="funding-strip">
+        <div class="funding-strip-inner">
+          <div class="funding-main-row">
+            <div class="funding-progress-circle" style="--progress: 8;" aria-hidden="true">
+              <div class="funding-progress-circle-inner">
+                <span>8%</span>
+              </div>
+            </div>
+            <div class="funding-content">
+              <div class="funding-topline">
+                <div class="funding-amount">R$ 16.340</div>
+                <div class="funding-goal">arrecadados de<strong>R$ 200.000</strong></div>
+              </div>
+              <div class="funding-social-proof"><strong>324 pessoas</strong> ja ajudando o Nicolas</div>
+            </div>
+          </div>
         </div>
-        <div class="meta-info">arrecadados de<strong>R$ 200.000</strong></div>
       </div>
       <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR O NICOLAS &#x1F90D;</button>
-    </div>
-  </section>
-
-  <section class="sec sec-alt">
-    <div class="w">
-      <span class="tag">A HISTORIA</span>
-      <h2>Ele sorri mesmo quando o risco chega perto</h2>
-      <div class="prose">
-        <p>Nicolas tem apenas <strong>3 aninhos</strong> e nasceu com a <strong>sindrome da banda amniotica</strong>, uma condicao rara que afetou a formacao do cranio e do rosto. Desde bebe, ele precisa de consultas, exames, curativos e cirurgias constantes.</p>
-        <p>Sem a cirurgia, os danos podem se tornar irreversiveis. O risco de infeccao, dificuldade respiratoria e acumulo de liquido no cerebro aumenta a cada dia. <strong>O tempo do Nicolas esta se esgotando.</strong></p>
-        <img src="imagens/nicolas2.webp" alt="Nicolas em tratamento">
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="w">
-      <h2>A crise fez a mae achar que ia perder o filho</h2>
-      <div class="prose">
-        <p>Na ultima crise, a regiao do cranio inflamou e a febre subiu tanto que <strong>Nicolas desmaiou no colo da mae</strong>. Ela achou que ia perder o filho ali mesmo.</p>
-        <p>A familia ja tentou remedios, viagens e tudo o que estava ao alcance. Mas o custo da cirurgia esta muito acima do que conseguem pagar.</p>
-        <img src="imagens/nicolas3.webp" alt="Nicolas no hospital">
-        <p class="destaque">Mesmo com dor e limitacoes, Nicolas ainda brinca, ri e abraca. A cirurgia e a chance dele continuar crescendo.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-alt">
-    <div class="w">
-      <h2>Ele ainda tenta viver como crianca</h2>
-      <div class="fotos-grid">
-        <img src="imagens/nicolas5.webp" alt="Nicolas brincando">
-        <img src="imagens/nicolas6.webp" alt="Nicolas sorrindo">
-      </div>
-      <div class="prose">
-        <p>Apesar de tudo, Nicolas nao perdeu a vontade de viver. Ele brinca, sorri e abraca como qualquer crianca da sua idade. Mas sem a cirurgia, esse futuro esta em risco.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="w">
-      <h2>Cada ajuda compra tempo e esperanca</h2>
-      <div class="prose">
-        <img src="imagens/nicolas7.webp" alt="Nicolas e sua mae">
-        <div class="citacao">
-          "Nao deixe o Nicolas perder a vida que ele ainda esta vivendo. Um pouco de cada um ja muda tudo."
-          <strong>- Mae do Nicolas</strong>
-        </div>
-        <p><strong>100% do valor arrecadado</strong> vai para a cirurgia, medicamentos, internacao e cuidados do Nicolas.</p>
-      </div>
-      <button class="cta js-modal">&#x1F90D; QUERO AJUDAR AGORA &#x1F90D;</button>
-    </div>
-  </section>
-
-  <section class="sec sec-alt">
-    <div class="w">
-      <span class="tag">IMPACTO</span>
-      <h2>Veja como sua doacao ajuda o Nicolas</h2>
-      <div class="impacto-item"><div class="impacto-valor">R$ 30</div><div class="impacto-desc">Ajuda na compra de curativos e materiais para proteger as areas afetadas.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">R$ 50</div><div class="impacto-desc">Contribui com medicamentos e cuidados diarios essenciais para o Nicolas.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">R$ 100</div><div class="impacto-desc">Ajuda a custear consultas, exames e acompanhamento medico especializado.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">R$ 200</div><div class="impacto-desc">Contribui diretamente para os custos de internacao e preparacao cirurgica.</div></div>
-      <div class="impacto-item"><div class="impacto-valor">R$ 500</div><div class="impacto-desc">Aproxima significativamente o Nicolas da cirurgia que pode salvar sua vida.</div></div>
-      <button class="cta js-modal">&#x1F90D; QUERO AJUDAR O NICOLAS &#x1F90D;</button>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="w">
-      <span class="tag">DUVIDAS</span>
-      <h2>Perguntas Frequentes</h2>
-      <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para a cirurgia, medicamentos, internacao e cuidados diarios do Nicolas.</div></div></div>
       <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Toda doacao conta e aproxima o Nicolas da meta.</div></div></div>
       <div class="faq-item"><button class="faq-q">E se ultrapassar a meta? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O excedente sera reservado para cuidados de longo prazo e acompanhamento medico do Nicolas.</div></div></div>
       <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
