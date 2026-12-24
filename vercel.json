@@ -1,6 +1,7 @@
 {
   "version": 2,
   "routes": [
+    { "src": "^/$", "dest": "/public/index.html" },
     { "src": "/nicolas$", "dest": "/public/nicolas/index.html" },
     { "src": "/nicolas/(.*)", "dest": "/public/nicolas/$1" },
     { "src": "/felipe$", "dest": "/public/felipe/index.html" },
