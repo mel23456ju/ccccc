@@ -93,5 +93,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f5f7fa;color:#1a326
 
 </div>
 <div class="footer">Coracao Solidario &copy; 2024 - Todos os direitos reservados</div>
+<script>
+document.querySelectorAll('.case-card img').forEach(function(img){img.addEventListener('error',function(){this.style.background='linear-gradient(135deg,#1a3260 0%,#2a5298 100%)';this.style.objectFit='none';this.style.color='rgba(255,255,255,.5)';this.style.fontSize='.8rem';this.style.fontWeight='700';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});
+</script>
 </body>
 </html>
