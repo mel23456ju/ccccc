@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
       email: customer.email || 'doador@construindofuturo.org',
       phone: (customer.phone || '11000000000').replace(/\D/g, '')
     },
-    item: body.item || { title: 'Doacao Construindo Futuro', price: body.amount, quantity: 1 },
+    item: body.item || { title: 'Doacao Coracao Solidario', price: body.amount, quantity: 1 },
     paymentMethod: 'PIX'
   };
 
