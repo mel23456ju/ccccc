@@ -22,6 +22,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f5f7fa;color:#1a326
 .case-cta{display:block;text-align:center;background:#28a745;color:#fff;padding:.6rem;font-weight:700;font-size:.9rem;border-radius:0 0 16px 16px;margin-top:-.1rem}
 .footer{text-align:center;padding:2rem 1rem;color:#888;font-size:.75rem}
 </style>
+<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e+""]=+new Date,ttq._o=ttq._o||{},ttq._o[e+""]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load("DC9PMVRC77UF4ENNDMP0");ttq.page()}(window,document,"ttq");</script>
 </head>
 <body>
 <div class="header">
@@ -94,6 +95,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f5f7fa;color:#1a326
 </div>
 <div class="footer">Coracao Solidario &copy; 2024 - Todos os direitos reservados</div>
 <script>
+ttq.track('ViewContent',{content_type:'product',content_id:'homepage',content_name:'Pagina Principal',currency:'BRL'});
+document.querySelectorAll('.case-card').forEach(function(card){card.addEventListener('click',function(){var name=this.querySelector('h2');ttq.track('ClickButton',{content_type:'product',content_id:this.getAttribute('href').replace('/',''),content_name:name?name.textContent:'',currency:'BRL'})})});
 document.querySelectorAll('.case-card img').forEach(function(img){img.addEventListener('error',function(){this.style.background='linear-gradient(135deg,#1a3260 0%,#2a5298 100%)';this.style.objectFit='none';this.style.color='rgba(255,255,255,.5)';this.style.fontSize='.8rem';this.style.fontWeight='700';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));});
 </script>
 </body>
