@@ -9,9 +9,21 @@ function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   }).catch(function() {});
 }
 
+var CASES = {
+  nicolas: 'Nicolas', felipe: 'Felipe', guilherme: 'Guilherme',
+  fernanda: 'Fernanda', vitoria: 'Vitoria', florisbela: 'Florisbela',
+  giliane: 'Giliane'
+};
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  var caso = (req.query.caso || '').toLowerCase();
+  var label = CASES[caso];
+  if (!label) {
+    return res.status(400).json({ error: 'Caso invalido' });
   }
 
   var apiUrl = process.env.DUTTYFY_API_URL;
@@ -42,7 +54,7 @@ module.exports = async function handler(req, res) {
       var ua = req.headers['user-agent'] || '';
       var amt = data.amount ? parseFloat(data.amount) : 0;
       if (amt > 1000) amt = amt / 100;
-      sendTTEvent('CompletePayment', 'pay_' + transactionId, amt, 'fernanda', 'Doacao Fernanda', ip, ua);
+      sendTTEvent('CompletePayment', 'pay_' + transactionId, amt, caso, 'Doacao ' + label, ip, ua);
     }
 
     return res.status(200).json({
