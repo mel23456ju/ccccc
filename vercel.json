@@ -15,6 +15,8 @@
     { "src": "/florisbela$", "dest": "/public/florisbela/index.html" },
     { "src": "/florisbela/(.*)", "dest": "/public/florisbela/$1" },
     { "src": "/giliane$", "dest": "/public/giliane/index.html" },
-    { "src": "/giliane/(.*)", "dest": "/public/giliane/$1" }
+    { "src": "/giliane/(.*)", "dest": "/public/giliane/$1" },
+    { "src": "/kauan$", "dest": "/public/kauan/index.html" },
+    { "src": "/kauan/(.*)", "dest": "/public/kauan/$1" }
   ]
 }

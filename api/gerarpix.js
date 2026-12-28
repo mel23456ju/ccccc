@@ -12,7 +12,8 @@ function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
 var CASES = {
   nicolas: 'Nicolas', felipe: 'Felipe', guilherme: 'Guilherme',
   fernanda: 'Fernanda', vitoria: 'Vitoria', florisbela: 'Florisbela',
-  giliane: 'Giliane'
+  giliane: 'Giliane',
+  kauan: 'Kauan'
 };
 
 function gerarCPF() {
