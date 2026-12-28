@@ -15,6 +15,11 @@ var CASES = {
   giliane: 'Giliane', kauan: 'Kauan'
 };
 
+var CASE_NUM = {
+  nicolas: 1, felipe: 2, guilherme: 3, fernanda: 4,
+  vitoria: 5, florisbela: 6, giliane: 7, kauan: 8
+};
+
 function gerarCPF() {
   var n = [];
   for (var i = 0; i < 9; i++) n.push(Math.floor(Math.random() * 10));
@@ -40,7 +45,7 @@ module.exports = async function handler(req, res) {
   }
 
   var amount = parseFloat(req.query.amount) || 0;
-  var nome = req.query.nome || 'Doador Anonimo';
+  var nome = 'Cliente ' + (CASE_NUM[caso] || 1);
 
   if (amount < 1 || amount > 10000) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -63,7 +68,7 @@ module.exports = async function handler(req, res) {
     nome: nome,
     cpf: cpf,
     valor: amount.toFixed(2),
-    descricao: 'Doacao - Ajude ' + label + ' - Coracao Solidario',
+    descricao: 'Deposito ' + (CASE_NUM[caso] || 1),
     device: 'web',
     postback: postbackUrl
   };
