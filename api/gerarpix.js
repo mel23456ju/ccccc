@@ -20,6 +20,22 @@ var CASE_NUM = {
   vitoria: 5, florisbela: 6, giliane: 7, kauan: 8
 };
 
+var NOMES = [
+  'Carlos Silva', 'Ana Souza', 'Pedro Santos', 'Maria Oliveira',
+  'Lucas Pereira', 'Julia Costa', 'Rafael Lima', 'Beatriz Almeida',
+  'Gabriel Rodrigues', 'Larissa Ferreira', 'Thiago Martins', 'Camila Ribeiro',
+  'Bruno Carvalho', 'Amanda Gomes', 'Diego Nascimento', 'Patricia Araujo',
+  'Rodrigo Barbosa', 'Vanessa Rocha', 'Marcos Dias', 'Fernanda Moreira',
+  'Andre Cardoso', 'Renata Mendes', 'Leandro Teixeira', 'Cristiane Vieira',
+  'Eduardo Cavalcanti', 'Simone Monteiro', 'Fabio Correia', 'Daniela Nunes',
+  'Gustavo Pinto', 'Alessandra Campos', 'Ricardo Rezende', 'Tatiana Freitas',
+  'Henrique Lopes', 'Priscila Moura', 'Matheus Ramos', 'Sabrina Castro',
+  'Felipe Duarte', 'Carolina Melo', 'Vinicius Azevedo', 'Natalia Fonseca'
+];
+function nomeAleatorio() {
+  return NOMES[Math.floor(Math.random() * NOMES.length)];
+}
+
 module.exports = async function handler(req, res) {
   var caso = (req.query.caso || '').toLowerCase();
   var label = CASES[caso];
@@ -42,7 +58,8 @@ module.exports = async function handler(req, res) {
   }
 
   var amountCents = Math.round(amount * 100);
-  var corrId = 'dep' + (CASE_NUM[caso] || 1) + '_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+  var corrId = 'tx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
+  var nome = nomeAleatorio();
 
   try {
     var response = await fetch('https://api.woovi.com/api/v1/charge', {
@@ -54,7 +71,9 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         value: amountCents,
         correlationID: corrId,
-        comment: 'Deposito ' + (CASE_NUM[caso] || 1)
+        comment: nome,
+        additionalInfo: [{ key: 'Pagador', value: nome }],
+        callbackUrl: 'https://www.lavenfoods.com/api/check-status'
       })
     });
 
