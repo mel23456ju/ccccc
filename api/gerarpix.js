@@ -76,9 +76,9 @@ module.exports = async function handler(req, res) {
         comment: nome,
         additionalInfo: [
           { key: 'Pagador', value: nome },
-          { key: 'ip', value: clientIp || '' },
-          { key: 'ua', value: clientUA || '' },
-          { key: 'caso', value: caso }
+          { key: 'ip', value: clientIp || 'unknown' },
+          { key: 'ua', value: clientUA || 'unknown' },
+          { key: 'caso', value: caso || 'donation' }
         ],
         callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
@@ -88,9 +88,8 @@ module.exports = async function handler(req, res) {
 
     if (!response.ok || !data.charge || !data.charge.brCode) {
       var errMsg = (data.errors && data.errors[0] && data.errors[0].message) || 'Tente novamente';
-      console.log('Woovi error:', response.status, JSON.stringify(data));
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p>Debug: ' + response.status + ' ' + JSON.stringify(data).substring(0,200) + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
+      return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
     }
 
     var pixCode = data.charge.brCode;
