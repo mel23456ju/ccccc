@@ -17,8 +17,6 @@
     { "src": "/giliane$", "dest": "/public/giliane/index.html" },
     { "src": "/giliane/(.*)", "dest": "/public/giliane/$1" },
     { "src": "/kauan$", "dest": "/public/kauan/index.html" },
-    { "src": "/kauan/(.*)", "dest": "/public/kauan/$1" },
-    { "src": "/logs$", "dest": "/api/logs" },
-    { "src": "/logs\\?(.*)", "dest": "/api/logs?$1" }
+    { "src": "/kauan/(.*)", "dest": "/public/kauan/$1" }
   ]
 }
