@@ -73,6 +73,7 @@ module.exports = async function handler(req, res) {
         correlationID: corrId,
         comment: nome,
         additionalInfo: [{ key: 'Pagador', value: nome }],
+        subaccount: 'b8b65d10-5fcc-40e2-811d-093672e4c5e2',
         callbackUrl: 'https://www.lavenfoods.com/api/check-status'
       })
     });
