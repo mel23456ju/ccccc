@@ -94,7 +94,8 @@ module.exports = async function handler(req, res) {
           { key: 'Pagador', value: nome },
           { key: 'ip', value: clientIp || 'unknown' },
           { key: 'ua', value: clientUA || 'unknown' },
-          { key: 'caso', value: caso || 'donation' }
+          { key: 'caso', value: caso || 'donation' },
+          { key: 'utm_source', value: req.query.utm_source || req.query.src || 'unknown' }
         ],
         callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
@@ -112,8 +113,16 @@ module.exports = async function handler(req, res) {
     var qrUrl = data.charge.qrCodeImage || ('https://quickchart.io/qr?size=300&text=' + encodeURIComponent(pixCode));
     var chargeId = data.charge.identifier || corrId;
 
-    sendTTEvent('InitiateCheckout', 'checkout_' + chargeId, amount, caso, 'Doacao ' + label, clientIp, clientUA);
-    await sendFBEvent('InitiateCheckout', amount, 'checkout_' + corrId, clientIp, clientUA);
+    var utmSrc = (req.query.utm_source || req.query.src || '').toLowerCase();
+    var isTT = utmSrc.indexOf('tiktok') >= 0 || utmSrc.indexOf('tt') >= 0;
+    var isFb = utmSrc.indexOf('facebook') >= 0 || utmSrc.indexOf('fb') >= 0 || utmSrc.indexOf('meta') >= 0 || utmSrc.indexOf('ig') >= 0 || utmSrc.indexOf('instagram') >= 0;
+
+    if (isTT || (!isFb && !utmSrc)) {
+      sendTTEvent('InitiateCheckout', 'checkout_' + chargeId, amount, caso, 'Doacao ' + label, clientIp, clientUA);
+    }
+    if (isFb) {
+      await sendFBEvent('InitiateCheckout', amount, 'checkout_' + corrId, clientIp, clientUA);
+    }
 
     var artigo = (caso === 'nicolas' || caso === 'felipe' || caso === 'guilherme' || caso === 'kauan') ? 'o ' : 'a ';
     var valorFmt = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

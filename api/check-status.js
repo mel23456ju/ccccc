@@ -42,9 +42,19 @@ module.exports = async function handler(req, res) {
       var userIp = getInfo(body.charge, 'ip');
       var userUa = getInfo(body.charge, 'ua');
       var caso = getInfo(body.charge, 'caso') || 'donation';
-      console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso);
-      sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
-      await sendFBEvent('Purchase', amt, 'pay_' + cid, userIp, userUa);
+      var utmSource = (getInfo(body.charge, 'utm_source') || '').toLowerCase();
+      var isTT = utmSource.indexOf('tiktok') >= 0 || utmSource.indexOf('tt') >= 0;
+      var isFb = utmSource.indexOf('facebook') >= 0 || utmSource.indexOf('fb') >= 0 || utmSource.indexOf('meta') >= 0 || utmSource.indexOf('ig') >= 0 || utmSource.indexOf('instagram') >= 0;
+      console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso + ' utm_source=' + utmSource);
+
+      if (isTT || (!isFb && !utmSource)) {
+        sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
+        console.log('Fired TikTok for: ' + cid);
+      }
+      if (isFb) {
+        await sendFBEvent('Purchase', amt, 'pay_' + cid, userIp, userUa);
+        console.log('Fired FB for: ' + cid);
+      }
     }
     return res.status(200).json({ received: true });
   }
