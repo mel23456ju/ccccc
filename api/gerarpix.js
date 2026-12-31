@@ -105,7 +105,11 @@ module.exports = async function handler(req, res) {
           { key: 'ip', value: clientIp || 'unknown' },
           { key: 'ua', value: clientUA || 'unknown' },
           { key: 'caso', value: caso || 'donation' },
-          { key: 'utm_source', value: req.query.utm_source || req.query.src || 'unknown' }
+          { key: 'utm_source', value: req.query.utm_source || req.query.src || 'unknown' },
+          { key: 'utm_campaign', value: req.query.utm_campaign || '' },
+          { key: 'utm_medium', value: req.query.utm_medium || '' },
+          { key: 'utm_content', value: req.query.utm_content || '' },
+          { key: 'utm_term', value: req.query.utm_term || '' }
         ],
         callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
