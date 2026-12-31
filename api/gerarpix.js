@@ -114,12 +114,13 @@ module.exports = async function handler(req, res) {
           { key: 'ip', value: clientIp || 'unknown' },
           { key: 'ua', value: clientUA || 'unknown' },
           { key: 'caso', value: caso || 'donation' },
-          { key: 'utm_source', value: req.query.utm_source || req.query.src || 'unknown' },
-          { key: 'utm_campaign', value: req.query.utm_campaign || '' },
-          { key: 'utm_medium', value: req.query.utm_medium || '' },
-          { key: 'utm_content', value: req.query.utm_content || '' },
-          { key: 'utm_term', value: req.query.utm_term || '' }
-        ],
+          { key: 'utm_source', value: req.query.utm_source || req.query.src || 'direct' }
+        ].concat(
+          (req.query.utm_campaign ? [{ key: 'utm_campaign', value: req.query.utm_campaign }] : []),
+          (req.query.utm_medium ? [{ key: 'utm_medium', value: req.query.utm_medium }] : []),
+          (req.query.utm_content ? [{ key: 'utm_content', value: req.query.utm_content }] : []),
+          (req.query.utm_term ? [{ key: 'utm_term', value: req.query.utm_term }] : [])
+        ),
         callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
     });
@@ -132,7 +133,7 @@ module.exports = async function handler(req, res) {
       console.log('WOOVI ERROR: status=' + response.status + ' body=' + debugBody);
       addLog({ type: 'error', event: 'pix_erro_woovi', correlationID: corrId, caso: caso, amount: amount, detail: 'Woovi respondeu erro: ' + errMsg + ' | status=' + response.status + ' | body=' + debugBody });
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p style="font-size:11px;color:#999;margin-top:10px">Debug: status=' + response.status + ' | ' + debugBody + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
+      return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
     }
 
     var pixCode = data.charge.brCode;
