@@ -2,11 +2,19 @@ var fetch = require('node-fetch');
 
 var TT_PIXEL = 'DCMD50RC77UFOEGKQMO0';
 var TT_TOKEN = '775081f7f55db209792b3d96011a9194a1d13132';
-function sendTTEvent(evt, eid, val, cid, cname) {
+function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Access-Token': TT_TOKEN },
-    body: JSON.stringify({ event_source: 'web', event_source_id: TT_PIXEL, data: [{ event: evt, event_time: Math.floor(Date.now() / 1000), event_id: eid, properties: { contents: [{ content_id: cid, content_name: cname }], value: val, currency: 'BRL' } }] })
-  }).catch(function() {});
+    body: JSON.stringify({ event_source: 'web', event_source_id: TT_PIXEL, data: [{ event: evt, event_time: Math.floor(Date.now() / 1000), event_id: eid, user: { ip: ip || '', user_agent: ua || '' }, properties: { content_type: 'product', contents: [{ content_id: cid, content_name: cname }], value: val, currency: 'BRL' } }] })
+  }).then(function(r){ return r.json(); }).then(function(j){ console.log('TT ' + evt + ':', j.code, j.message); }).catch(function(e){ console.log('TT err:', e.message); });
+}
+
+function getInfo(charge, key) {
+  if (!charge.additionalInfo) return '';
+  for (var i = 0; i < charge.additionalInfo.length; i++) {
+    if (charge.additionalInfo[i].key === key) return charge.additionalInfo[i].value || '';
+  }
+  return '';
 }
 
 module.exports = async function handler(req, res) {
@@ -15,7 +23,11 @@ module.exports = async function handler(req, res) {
     if (body && body.event === 'OPENPIX:CHARGE_COMPLETED' && body.charge) {
       var amt = (body.charge.value || 0) / 100;
       var cid = body.charge.correlationID || body.charge.identifier || '';
-      sendTTEvent('CompletePayment', 'pay_' + cid, amt, 'donation', 'Doacao Coracao Solidario');
+      var userIp = getInfo(body.charge, 'ip');
+      var userUa = getInfo(body.charge, 'ua');
+      var caso = getInfo(body.charge, 'caso') || 'donation';
+      console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso);
+      sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
     }
     return res.status(200).json({ received: true });
   }

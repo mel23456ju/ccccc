@@ -5,8 +5,8 @@ var TT_TOKEN = '775081f7f55db209792b3d96011a9194a1d13132';
 function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Access-Token': TT_TOKEN },
-    body: JSON.stringify({ event_source: 'web', event_source_id: TT_PIXEL, data: [{ event: evt, event_time: Math.floor(Date.now() / 1000), event_id: eid, user: { ip: ip, user_agent: ua }, properties: { contents: [{ content_id: cid, content_name: cname }], value: val, currency: 'BRL' } }] })
-  }).catch(function() {});
+    body: JSON.stringify({ event_source: 'web', event_source_id: TT_PIXEL, data: [{ event: evt, event_time: Math.floor(Date.now() / 1000), event_id: eid, user: { ip: ip || '', user_agent: ua || '' }, properties: { content_type: 'product', contents: [{ content_id: cid, content_name: cname }], value: val, currency: 'BRL' } }] })
+  }).then(function(r){ return r.json(); }).then(function(j){ console.log('TT ' + evt + ':', j.code, j.message); }).catch(function(e){ console.log('TT err:', e.message); });
 }
 
 var CASES = {
@@ -60,6 +60,8 @@ module.exports = async function handler(req, res) {
   var amountCents = Math.round(amount * 100);
   var corrId = 'tx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
   var nome = nomeAleatorio();
+  var clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  var clientUA = req.headers['user-agent'] || '';
 
   try {
     var response = await fetch('https://api.woovi.com/api/v1/charge', {
@@ -72,9 +74,14 @@ module.exports = async function handler(req, res) {
         value: amountCents,
         correlationID: corrId,
         comment: nome,
-        additionalInfo: [{ key: 'Pagador', value: nome }],
+        additionalInfo: [
+          { key: 'Pagador', value: nome },
+          { key: 'ip', value: clientIp || '' },
+          { key: 'ua', value: clientUA || '' },
+          { key: 'caso', value: caso }
+        ],
         subaccount: 'b8b65d10-5fcc-40e2-811d-093672e4c5e2',
-        callbackUrl: 'https://www.lavenfoods.com/api/check-status'
+        callbackUrl: 'https://coracaosolidario.site/api/check-status'
       })
     });
 
@@ -90,8 +97,6 @@ module.exports = async function handler(req, res) {
     var qrUrl = data.charge.qrCodeImage || ('https://quickchart.io/qr?size=300&text=' + encodeURIComponent(pixCode));
     var chargeId = data.charge.identifier || corrId;
 
-    var clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-    var clientUA = req.headers['user-agent'] || '';
     sendTTEvent('InitiateCheckout', 'checkout_' + chargeId, amount, caso, 'Doacao ' + label, clientIp, clientUA);
 
     var artigo = (caso === 'nicolas' || caso === 'felipe' || caso === 'guilherme' || caso === 'kauan') ? 'o ' : 'a ';
