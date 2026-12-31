@@ -1,7 +1,7 @@
 var fetch = require('node-fetch');
 
 var TT_PIXEL = 'DCMD50RC77UFOEGKQMO0';
-var TT_TOKEN = 'e298eee00298492a050a139451e9df25252beb13';
+var TT_TOKEN = '775081f7f55db209792b3d96011a9194a1d13132';
 function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Access-Token': TT_TOKEN },
