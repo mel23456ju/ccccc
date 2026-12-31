@@ -9,22 +9,6 @@ function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   }).then(function(r){ return r.json(); }).then(function(j){ console.log('TT ' + evt + ':', j.code, j.message); }).catch(function(e){ console.log('TT err:', e.message); });
 }
 
-var FB_PIXEL = '4845119379089862';
-var FB_TOKEN = process.env.FB_TOKEN || '';
-async function sendFBEvent(evName, val, evId, ip, ua) {
-  if (!FB_TOKEN) return;
-  try {
-    await fetch('https://graph.facebook.com/v18.0/' + FB_PIXEL + '/events', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        data: [{ event_name: evName, event_time: Math.floor(Date.now() / 1000), event_id: evId, action_source: 'website', user_data: { client_ip_address: ip || '', client_user_agent: ua || '' }, custom_data: { value: val, currency: 'BRL', content_type: 'product' } }],
-        access_token: FB_TOKEN
-      })
-    });
-  } catch(e) { console.log('FB err:', e.message); }
-}
-
 function getInfo(charge, key) {
   if (!charge.additionalInfo) return '';
   for (var i = 0; i < charge.additionalInfo.length; i++) {
@@ -42,19 +26,8 @@ module.exports = async function handler(req, res) {
       var userIp = getInfo(body.charge, 'ip');
       var userUa = getInfo(body.charge, 'ua');
       var caso = getInfo(body.charge, 'caso') || 'donation';
-      var utmSource = (getInfo(body.charge, 'utm_source') || '').toLowerCase();
-      var isTT = utmSource.indexOf('tiktok') >= 0 || utmSource.indexOf('tt') >= 0;
-      var isFb = utmSource.indexOf('facebook') >= 0 || utmSource.indexOf('fb') >= 0 || utmSource.indexOf('meta') >= 0 || utmSource.indexOf('ig') >= 0 || utmSource.indexOf('instagram') >= 0;
-      console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso + ' utm_source=' + utmSource);
-
-      if (isTT || (!isFb && !utmSource)) {
-        sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
-        console.log('Fired TikTok for: ' + cid);
-      }
-      if (isFb) {
-        await sendFBEvent('Purchase', amt, 'pay_' + cid, userIp, userUa);
-        console.log('Fired FB for: ' + cid);
-      }
+      console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso);
+      sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
     }
     return res.status(200).json({ received: true });
   }
