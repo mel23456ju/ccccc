@@ -1,12 +1,28 @@
 var fetch = require('node-fetch');
+var logsModule = require('./logs');
+var addLog = logsModule.addLog;
 
 var TT_PIXEL = 'DCMD50RC77UFOEGKQMO0';
 var TT_TOKEN = '775081f7f55db209792b3d96011a9194a1d13132';
 function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
+  var payload = { event_source: 'web', event_source_id: TT_PIXEL, data: [{ event: evt, event_time: Math.floor(Date.now() / 1000), event_id: eid, user: { ip: ip || '', user_agent: ua || '' }, properties: { content_type: 'product', contents: [{ content_id: cid, content_name: cname }], value: val, currency: 'BRL' } }] };
+
+  addLog({ type: 'tiktok_sent', event: evt, correlationID: eid, amount: val, caso: cid, detail: 'Enviando para TikTok Events API...' });
+
   fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Access-Token': TT_TOKEN },
-    body: JSON.stringify({ event_source: 'web', event_source_id: TT_PIXEL, data: [{ event: evt, event_time: Math.floor(Date.now() / 1000), event_id: eid, user: { ip: ip || '', user_agent: ua || '' }, properties: { content_type: 'product', contents: [{ content_id: cid, content_name: cname }], value: val, currency: 'BRL' } }] })
-  }).then(function(r){ return r.json(); }).then(function(j){ console.log('TT ' + evt + ':', j.code, j.message); }).catch(function(e){ console.log('TT err:', e.message); });
+    body: JSON.stringify(payload)
+  }).then(function(r){ return r.json(); }).then(function(j){
+    console.log('TT ' + evt + ':', j.code, j.message);
+    if (j.code === 0) {
+      addLog({ type: 'tiktok_ok', event: evt, correlationID: eid, amount: val, caso: cid, detail: 'TikTok respondeu OK: code=' + j.code + ' msg=' + j.message });
+    } else {
+      addLog({ type: 'tiktok_error', event: evt, correlationID: eid, amount: val, caso: cid, detail: 'TikTok ERRO: code=' + j.code + ' msg=' + j.message + ' data=' + JSON.stringify(j.data || {}) });
+    }
+  }).catch(function(e){
+    console.log('TT err:', e.message);
+    addLog({ type: 'tiktok_error', event: evt, correlationID: eid, amount: val, caso: cid, detail: 'TikTok EXCEPTION: ' + e.message });
+  });
 }
 
 var CASES = {
@@ -40,6 +56,7 @@ module.exports = async function handler(req, res) {
   var caso = (req.query.caso || '').toLowerCase();
   var label = CASES[caso];
   if (!label) {
+    addLog({ type: 'error', event: 'caso_invalido', detail: 'Caso recebido: ' + (req.query.caso || 'vazio') });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(400).send('<!DOCTYPE html><html><body><h2>Caso invalido</h2></body></html>');
   }
@@ -47,12 +64,14 @@ module.exports = async function handler(req, res) {
   var amount = parseFloat(req.query.amount) || 0;
 
   if (amount < 1 || amount > 10000) {
+    addLog({ type: 'error', event: 'valor_invalido', caso: caso, amount: amount, detail: 'Valor fora do range: ' + amount });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(400).send('<!DOCTYPE html><html><body><h2>Valor invalido</h2><p><a href="/' + caso + '">Voltar</a></p></body></html>');
   }
 
   var appId = process.env.WOOVI_APPID;
   if (!appId) {
+    addLog({ type: 'error', event: 'sem_appid', caso: caso, amount: amount, detail: 'WOOVI_APPID nao configurado na Vercel' });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(500).send('<!DOCTYPE html><html><body><h2>Servidor nao configurado</h2><p><a href="/' + caso + '">Voltar</a></p></body></html>');
   }
@@ -89,6 +108,7 @@ module.exports = async function handler(req, res) {
 
     if (!response.ok || !data.charge || !data.charge.brCode) {
       var errMsg = (data.errors && data.errors[0] && data.errors[0].message) || 'Tente novamente';
+      addLog({ type: 'error', event: 'pix_erro_woovi', correlationID: corrId, caso: caso, amount: amount, detail: 'Woovi respondeu erro: ' + errMsg + ' | status=' + response.status + ' | body=' + JSON.stringify(data).substring(0, 300) });
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
     }
@@ -96,6 +116,8 @@ module.exports = async function handler(req, res) {
     var pixCode = data.charge.brCode;
     var qrUrl = data.charge.qrCodeImage || ('https://quickchart.io/qr?size=300&text=' + encodeURIComponent(pixCode));
     var chargeId = data.charge.identifier || corrId;
+
+    addLog({ type: 'pix_gerado', event: 'PIX criado com sucesso', correlationID: corrId, caso: caso, amount: amount, detail: 'chargeId=' + chargeId + ' | nome=' + nome + ' | ip=' + clientIp });
 
     sendTTEvent('InitiateCheckout', 'checkout_' + chargeId, amount, caso, 'Doacao ' + label, clientIp, clientUA);
 
@@ -108,6 +130,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).send(html);
 
   } catch (err) {
+    addLog({ type: 'error', event: 'exception_gerarpix', correlationID: corrId, caso: caso, amount: amount, detail: 'Erro: ' + err.message });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro interno</h2><p>Nao foi possivel gerar o PIX. <a href="/' + caso + '">Tente novamente</a></p></body></html>');
   }
