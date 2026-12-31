@@ -9,6 +9,22 @@ function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   }).then(function(r){ return r.json(); }).then(function(j){ console.log('TT ' + evt + ':', j.code, j.message); }).catch(function(e){ console.log('TT err:', e.message); });
 }
 
+var FB_PIXEL = '4845119379089862';
+var FB_TOKEN = process.env.FB_TOKEN || '';
+async function sendFBEvent(evName, val, evId, ip, ua) {
+  if (!FB_TOKEN) return;
+  try {
+    await fetch('https://graph.facebook.com/v18.0/' + FB_PIXEL + '/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        data: [{ event_name: evName, event_time: Math.floor(Date.now() / 1000), event_id: evId, action_source: 'website', user_data: { client_ip_address: ip || '', client_user_agent: ua || '' }, custom_data: { value: val, currency: 'BRL', content_type: 'product' } }],
+        access_token: FB_TOKEN
+      })
+    });
+  } catch(e) { console.log('FB err:', e.message); }
+}
+
 function getInfo(charge, key) {
   if (!charge.additionalInfo) return '';
   for (var i = 0; i < charge.additionalInfo.length; i++) {
@@ -28,6 +44,7 @@ module.exports = async function handler(req, res) {
       var caso = getInfo(body.charge, 'caso') || 'donation';
       console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso);
       sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
+      await sendFBEvent('Purchase', amt, 'pay_' + cid, userIp, userUa);
     }
     return res.status(200).json({ received: true });
   }
