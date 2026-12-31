@@ -81,7 +81,7 @@ module.exports = async function handler(req, res) {
           { key: 'caso', value: caso }
         ],
         subaccount: 'b8b65d10-5fcc-40e2-811d-093672e4c5e2',
-        callbackUrl: 'https://coracaosolidario.site/api/check-status'
+        callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
     });
 
