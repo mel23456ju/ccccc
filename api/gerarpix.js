@@ -128,9 +128,11 @@ module.exports = async function handler(req, res) {
 
     if (!response.ok || !data.charge || !data.charge.brCode) {
       var errMsg = (data.errors && data.errors[0] && data.errors[0].message) || 'Tente novamente';
-      addLog({ type: 'error', event: 'pix_erro_woovi', correlationID: corrId, caso: caso, amount: amount, detail: 'Woovi respondeu erro: ' + errMsg + ' | status=' + response.status + ' | body=' + JSON.stringify(data).substring(0, 300) });
+      var debugBody = JSON.stringify(data).substring(0, 500);
+      console.log('WOOVI ERROR: status=' + response.status + ' body=' + debugBody);
+      addLog({ type: 'error', event: 'pix_erro_woovi', correlationID: corrId, caso: caso, amount: amount, detail: 'Woovi respondeu erro: ' + errMsg + ' | status=' + response.status + ' | body=' + debugBody });
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
+      return res.status(500).send('<!DOCTYPE html><html><body><h2>Erro ao gerar PIX</h2><p>' + errMsg + '</p><p style="font-size:11px;color:#999;margin-top:10px">Debug: status=' + response.status + '</p><p><a href="/' + caso + '">Voltar</a></p></body></html>');
     }
 
     var pixCode = data.charge.brCode;
