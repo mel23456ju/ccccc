@@ -84,7 +84,7 @@ module.exports = async function handler(req, res) {
 
   var amount = parseFloat(req.query.amount) || 0;
 
-  if (amount < 1 || amount > 10000) {
+  if (amount < 20 || amount > 10000) {
     addLog({ type: 'error', event: 'valor_invalido', caso: caso, amount: amount, detail: 'Valor fora do range: ' + amount });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(400).send('<!DOCTYPE html><html><body><h2>Valor invalido</h2><p><a href="/' + caso + '">Voltar</a></p></body></html>');
