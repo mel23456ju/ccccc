@@ -5,7 +5,7 @@
     "value_select": 21,
     "step2_view": 47,
     "pix_click": 6,
-    "pix_gerado": 17,
+    "pix_gerado": 18,
     "payment": 3
   },
   "by_caso": {
@@ -69,7 +69,7 @@
       "value_select": 1,
       "step2_view": 1,
       "pix_click": 1,
-      "pix_gerado": 0,
+      "pix_gerado": 1,
       "payment": 0
     },
     "kauan": {
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:25:13.185Z"
+  "updated": "2027-01-01T13:25:14.083Z"
 }
