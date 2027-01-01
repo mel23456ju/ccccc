@@ -1,7 +1,7 @@
 {
   "counts": {
     "page_view": 43,
-    "modal_open": 19,
+    "modal_open": 20,
     "value_select": 13,
     "step2_view": 33,
     "pix_click": 1,
@@ -38,7 +38,7 @@
     },
     "fernanda": {
       "page_view": 25,
-      "modal_open": 3,
+      "modal_open": 4,
       "value_select": 0,
       "step2_view": 2,
       "pix_click": 0,
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:12:28.804Z"
+  "updated": "2027-01-01T13:12:41.469Z"
 }
