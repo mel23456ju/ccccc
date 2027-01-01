@@ -126,6 +126,7 @@ module.exports = async function handler(req, res) {
   html += '<a href="/api/funnel?format=json">JSON</a>';
   html += '</div>';
 
+  html += '<div id="live">';
   html += '<div class="funnel">';
   for (var s3 = 0; s3 < steps.length; s3++) {
     var cnt = counts[steps[s3]];
@@ -159,9 +160,27 @@ module.exports = async function handler(req, res) {
     }
     html += '</div>';
   }
+  html += '</div>';
 
-  html += '<script>setInterval(function(){location.reload()},500)</script>';
-  html += '<button class="refresh" onclick="location.reload()">Atualizar</button>';
+  html += '<script>';
+  html += 'var STEPS=["page_view","modal_open","value_select","step2_view","pix_click","pix_gerado","payment"];';
+  html += 'var LABELS=["Visitou pagina","Abriu modal","Selecionou valor","Step 2 (confirmar)","Clicou Gerar PIX","PIX gerado","Pagou"];';
+  html += 'var COLORS=["#58a6ff","#3fb950","#d29922","#f0883e","#f778ba","#a371f7","#3fb950"];';
+  html += 'function refresh(){fetch("/api/funnel?format=json&period=' + period + '").then(function(r){return r.json()}).then(function(d){';
+  html += 'var f=d.funnel,mx=1;STEPS.forEach(function(s){if(f[s]>mx)mx=f[s]});';
+  html += 'var h="<div class=\\"sub\\">Total: "+d.total_events+" eventos | Periodo: '+period+' | Auto-refresh ativo</div>";';
+  html += 'h+="<div class=\\"funnel\\">";';
+  html += 'for(var i=0;i<STEPS.length;i++){var c=f[STEPS[i]]||0,pct=mx>0?Math.round(c/mx*100):0,conv=f.page_view>0?Math.round(c/f.page_view*100):0,bw=Math.max(pct,5);';
+  html += 'h+="<div class=\\"step\\"><div class=\\"step-label\\">"+LABELS[i]+"</div><div class=\\"step-bar-bg\\"><div class=\\"step-bar\\" style=\\"width:"+bw+"%;background:"+COLORS[i]+"\\">"+c+"</div></div><div class=\\"step-pct\\">"+conv+"%</div></div>"}';
+  html += 'h+="</div>";';
+  html += 'var ck=Object.keys(d.by_caso||{}).sort();if(ck.length){h+="<h2 style=\\"color:#58a6ff;font-size:1.1rem;margin-bottom:12px;text-align:center\\">Por caso</h2><div class=\\"casos\\">";';
+  html += 'ck.forEach(function(k){var cd=d.by_caso[k],cmx=1;STEPS.forEach(function(s){if(cd[s]>cmx)cmx=cd[s]});h+="<div class=\\"caso-title\\">"+k+"</div>";';
+  html += 'for(var i=0;i<STEPS.length;i++){var cc=cd[STEPS[i]];if(!cc&&i>2)continue;var cbw=Math.max(Math.round(cc/cmx*100),5);h+="<div class=\\"caso-row\\"><div class=\\"caso-label\\">"+LABELS[i]+"</div><div class=\\"caso-bar-bg\\"><div class=\\"caso-bar\\" style=\\"width:"+cbw+"%;background:"+COLORS[i]+"\\">"+cc+"</div></div></div>"}});h+="</div>"}';
+  html += 'document.getElementById("live").innerHTML=h;';
+  html += '}).catch(function(){})}';
+  html += 'setInterval(refresh,3000);';
+  html += '</script>';
+  html += '<button class="refresh" onclick="refresh()">Atualizar</button>';
   html += '</body></html>';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   return res.status(200).send(html);
