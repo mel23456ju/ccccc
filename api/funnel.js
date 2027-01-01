@@ -70,9 +70,14 @@ module.exports = async function handler(req, res) {
   var labels = ['Visitou pagina', 'Abriu modal', 'Selecionou valor', 'Step 2 (confirmar)', 'Clicou Gerar PIX', 'PIX gerado', 'Pagou'];
   var colors = ['#58a6ff', '#3fb950', '#d29922', '#f0883e', '#f778ba', '#a371f7', '#3fb950'];
 
+  var ALL_CASES = ['nicolas', 'felipe', 'guilherme', 'fernanda', 'vitoria', 'florisbela', 'giliane', 'kauan'];
   var counts = {};
   var byCaso = {};
   for (var s = 0; s < steps.length; s++) counts[steps[s]] = 0;
+  for (var ac = 0; ac < ALL_CASES.length; ac++) {
+    byCaso[ALL_CASES[ac]] = {};
+    for (var as2 = 0; as2 < steps.length; as2++) byCaso[ALL_CASES[ac]][steps[as2]] = 0;
+  }
 
   for (var i = 0; i < filtered.length; i++) {
     var e = filtered[i];
@@ -141,25 +146,21 @@ module.exports = async function handler(req, res) {
   }
   html += '</div>';
 
-  var casoKeys = Object.keys(byCaso).sort();
-  if (casoKeys.length > 0) {
-    html += '<h2 style="color:#58a6ff;font-size:1.1rem;margin-bottom:12px;text-align:center">Por caso</h2>';
-    html += '<div class="casos">';
-    for (var c = 0; c < casoKeys.length; c++) {
-      var ck = casoKeys[c];
-      var cd = byCaso[ck];
-      var cmax = 1;
-      for (var s4 = 0; s4 < steps.length; s4++) { if (cd[steps[s4]] > cmax) cmax = cd[steps[s4]]; }
-      html += '<div class="caso-title">' + ck + '</div>';
-      for (var s5 = 0; s5 < steps.length; s5++) {
-        var cc = cd[steps[s5]];
-        if (cc === 0 && s5 > 2) continue;
-        var cbw = Math.max(Math.round(cc / cmax * 100), 5);
-        html += '<div class="caso-row"><div class="caso-label">' + labels[s5] + '</div><div class="caso-bar-bg"><div class="caso-bar" style="width:' + cbw + '%;background:' + colors[s5] + '">' + cc + '</div></div></div>';
-      }
+  html += '<h2 style="color:#58a6ff;font-size:1.1rem;margin-bottom:12px;text-align:center">Por caso</h2>';
+  html += '<div class="casos">';
+  for (var c = 0; c < ALL_CASES.length; c++) {
+    var ck2 = ALL_CASES[c];
+    var cd = byCaso[ck2];
+    var cmax = 1;
+    for (var s4 = 0; s4 < steps.length; s4++) { if (cd[steps[s4]] > cmax) cmax = cd[steps[s4]]; }
+    html += '<div class="caso-title">' + ck2 + '</div>';
+    for (var s5 = 0; s5 < steps.length; s5++) {
+      var cc = cd[steps[s5]];
+      var cbw = Math.max(Math.round(cc / cmax * 100), 5);
+      html += '<div class="caso-row"><div class="caso-label">' + labels[s5] + '</div><div class="caso-bar-bg"><div class="caso-bar" style="width:' + cbw + '%;background:' + colors[s5] + '">' + cc + '</div></div></div>';
     }
-    html += '</div>';
   }
+  html += '</div>';
   html += '</div>';
 
   html += '<script>';
@@ -173,9 +174,11 @@ module.exports = async function handler(req, res) {
   html += 'for(var i=0;i<STEPS.length;i++){var c=f[STEPS[i]]||0,pct=mx>0?Math.round(c/mx*100):0,conv=f.page_view>0?Math.round(c/f.page_view*100):0,bw=Math.max(pct,5);';
   html += 'h+="<div class=\\"step\\"><div class=\\"step-label\\">"+LABELS[i]+"</div><div class=\\"step-bar-bg\\"><div class=\\"step-bar\\" style=\\"width:"+bw+"%;background:"+COLORS[i]+"\\">"+c+"</div></div><div class=\\"step-pct\\">"+conv+"%</div></div>"}';
   html += 'h+="</div>";';
-  html += 'var ck=Object.keys(d.by_caso||{}).sort();if(ck.length){h+="<h2 style=\\"color:#58a6ff;font-size:1.1rem;margin-bottom:12px;text-align:center\\">Por caso</h2><div class=\\"casos\\">";';
+  html += 'var ALL=["nicolas","felipe","guilherme","fernanda","vitoria","florisbela","giliane","kauan"];';
+  html += 'var bc=d.by_caso||{};ALL.forEach(function(k){if(!bc[k]){bc[k]={};STEPS.forEach(function(s){bc[k][s]=0})}});';
+  html += 'var ck=ALL;if(ck.length){h+="<h2 style=\\"color:#58a6ff;font-size:1.1rem;margin-bottom:12px;text-align:center\\">Por caso</h2><div class=\\"casos\\">";';
   html += 'ck.forEach(function(k){var cd=d.by_caso[k],cmx=1;STEPS.forEach(function(s){if(cd[s]>cmx)cmx=cd[s]});h+="<div class=\\"caso-title\\">"+k+"</div>";';
-  html += 'for(var i=0;i<STEPS.length;i++){var cc=cd[STEPS[i]];if(!cc&&i>2)continue;var cbw=Math.max(Math.round(cc/cmx*100),5);h+="<div class=\\"caso-row\\"><div class=\\"caso-label\\">"+LABELS[i]+"</div><div class=\\"caso-bar-bg\\"><div class=\\"caso-bar\\" style=\\"width:"+cbw+"%;background:"+COLORS[i]+"\\">"+cc+"</div></div></div>"}});h+="</div>"}';
+  html += 'for(var i=0;i<STEPS.length;i++){var cc=cd[STEPS[i]]||0;var cbw=Math.max(Math.round(cc/cmx*100),5);h+="<div class=\\"caso-row\\"><div class=\\"caso-label\\">"+LABELS[i]+"</div><div class=\\"caso-bar-bg\\"><div class=\\"caso-bar\\" style=\\"width:"+cbw+"%;background:"+COLORS[i]+"\\">"+cc+"</div></div></div>"}});h+="</div>"}';
   html += 'document.getElementById("live").innerHTML=h;';
   html += '}).catch(function(){})}';
   html += 'setInterval(refresh,3000);';
