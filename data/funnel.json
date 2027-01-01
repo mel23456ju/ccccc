@@ -2,7 +2,7 @@
   "counts": {
     "page_view": 64,
     "modal_open": 28,
-    "value_select": 20,
+    "value_select": 21,
     "step2_view": 46,
     "pix_click": 5,
     "pix_gerado": 17,
@@ -66,7 +66,7 @@
     "giliane": {
       "page_view": 1,
       "modal_open": 1,
-      "value_select": 0,
+      "value_select": 1,
       "step2_view": 0,
       "pix_click": 0,
       "pix_gerado": 0,
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:25:09.373Z"
+  "updated": "2027-01-01T13:25:10.533Z"
 }
