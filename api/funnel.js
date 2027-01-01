@@ -181,7 +181,7 @@ module.exports = async function handler(req, res) {
   html += 'for(var i=0;i<STEPS.length;i++){var cc=cd[STEPS[i]]||0;var cbw=Math.max(Math.round(cc/cmx*100),5);h+="<div class=\\"caso-row\\"><div class=\\"caso-label\\">"+LABELS[i]+"</div><div class=\\"caso-bar-bg\\"><div class=\\"caso-bar\\" style=\\"width:"+cbw+"%;background:"+COLORS[i]+"\\">"+cc+"</div></div></div>"}});h+="</div>"}';
   html += 'document.getElementById("live").innerHTML=h;';
   html += '}).catch(function(){})}';
-  html += 'setInterval(refresh,3000);';
+  html += 'setInterval(refresh,10000);';
   html += '</script>';
   html += '<button class="refresh" onclick="refresh()">Atualizar</button>';
   html += '</body></html>';
