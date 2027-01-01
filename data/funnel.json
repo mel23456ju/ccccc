@@ -3,7 +3,7 @@
     "page_view": 82,
     "modal_open": 38,
     "value_select": 25,
-    "step2_view": 66,
+    "step2_view": 67,
     "pix_click": 6,
     "pix_gerado": 19,
     "payment": 4
@@ -58,7 +58,7 @@
       "page_view": 35,
       "modal_open": 22,
       "value_select": 20,
-      "step2_view": 53,
+      "step2_view": 54,
       "pix_click": 2,
       "pix_gerado": 4,
       "payment": 2
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:35:39.732Z"
+  "updated": "2027-01-01T13:36:19.031Z"
 }
