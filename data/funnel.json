@@ -1,7 +1,7 @@
 {
   "counts": {
     "page_view": 80,
-    "modal_open": 35,
+    "modal_open": 36,
     "value_select": 24,
     "step2_view": 60,
     "pix_click": 6,
@@ -29,7 +29,7 @@
     },
     "guilherme": {
       "page_view": 4,
-      "modal_open": 5,
+      "modal_open": 6,
       "value_select": 0,
       "step2_view": 3,
       "pix_click": 0,
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:31:22.382Z"
+  "updated": "2027-01-01T13:31:31.987Z"
 }
