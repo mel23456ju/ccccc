@@ -6,7 +6,7 @@
     "step2_view": 48,
     "pix_click": 6,
     "pix_gerado": 18,
-    "payment": 3
+    "payment": 4
   },
   "by_caso": {
     "nicolas": {
@@ -43,7 +43,7 @@
       "step2_view": 7,
       "pix_click": 2,
       "pix_gerado": 5,
-      "payment": 1
+      "payment": 2
     },
     "vitoria": {
       "page_view": 0,
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:25:39.301Z"
+  "updated": "2027-01-01T13:25:43.433Z"
 }
