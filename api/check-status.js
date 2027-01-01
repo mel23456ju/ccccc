@@ -1,11 +1,17 @@
 var fetch = require('node-fetch');
-var logsModule = require('./logs');
-var addLog = logsModule.addLog;
 
 var TT_PIXELS = [
   { id: 'DCMD50RC77UFOEGKQMO0', token: '4624e233e297a92ff2012fa61eef9508aa7761ab' },
   { id: 'DC9PMVRC77UF4ENNDMP0', token: 'cbebd1fce11fd3948a8d9957efeabb691c93340f' }
 ];
+
+var LOG_URL = 'https://futuroconstruir.online/api/logs';
+function addLog(entry) {
+  entry.timestamp = new Date().toISOString();
+  console.log('[CC1-LOG]', JSON.stringify(entry));
+  fetch(LOG_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'add', entry: entry }) }).catch(function(){});
+}
+
 async function sendTTEvent(evt, eid, val, cid, cname, ip, ua) {
   var results = [];
   for (var p = 0; p < TT_PIXELS.length; p++) {
