@@ -113,9 +113,9 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         value: amountCents,
         correlationID: corrId,
-        comment: 'Coracao Solidario',
+        comment: nome,
         additionalInfo: [
-          { key: 'Descricao', value: 'Coracao Solidario' }
+          { key: 'Pagador', value: nome }
         ],
         callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
