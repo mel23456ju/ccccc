@@ -1,6 +1,6 @@
 {
   "counts": {
-    "page_view": 21,
+    "page_view": 22,
     "modal_open": 6,
     "value_select": 1,
     "step2_view": 3,
@@ -55,7 +55,7 @@
       "payment": 0
     },
     "florisbela": {
-      "page_view": 14,
+      "page_view": 15,
       "modal_open": 6,
       "value_select": 1,
       "step2_view": 3,
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T12:58:06.247Z"
+  "updated": "2027-01-01T12:58:09.731Z"
 }
