@@ -160,6 +160,7 @@ module.exports = async function handler(req, res) {
     html += '</div>';
   }
 
+  html += '<script>setInterval(function(){location.reload()},500)</script>';
   html += '<button class="refresh" onclick="location.reload()">Atualizar</button>';
   html += '</body></html>';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
