@@ -147,6 +147,8 @@ module.exports = async function handler(req, res) {
 
     addLog({ type: 'pix_gerado', event: 'PIX criado com sucesso', correlationID: corrId, caso: caso, amount: amount, detail: 'chargeId=' + chargeId + ' | nome=' + nome + ' | ip=' + clientIp });
 
+    fetch('https://futuroconstruir.online/api/funnel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'pix_gerado', caso: caso, value: amount, uid: corrId }) }).catch(function(){});
+
     await sendTTEvent('InitiateCheckout', 'checkout_' + chargeId, amount, caso, 'Doacao ' + label, clientIp, clientUA);
 
     var artigo = (caso === 'nicolas' || caso === 'felipe' || caso === 'guilherme' || caso === 'kauan') ? 'o ' : 'a ';

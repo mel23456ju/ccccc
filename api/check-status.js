@@ -69,6 +69,8 @@ module.exports = async function handler(req, res) {
       addLog({ type: 'webhook', event: 'CHARGE_COMPLETED recebido', correlationID: cid, amount: amt, caso: caso, detail: 'Webhook Woovi: pagamento confirmado | ip=' + userIp });
       addLog({ type: 'payment', event: 'Pagamento confirmado', correlationID: cid, amount: amt, caso: caso, detail: 'Valor: R$' + amt + ' | Caso: ' + caso + ' | IP: ' + userIp });
 
+      fetch('https://futuroconstruir.online/api/funnel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'payment', caso: caso, value: amt, uid: cid }) }).catch(function(){});
+
       await sendTTEvent('CompletePayment', 'pay_' + cid, amt, caso, 'Doacao Coracao Solidario', userIp, userUa);
     } else {
       addLog({ type: 'webhook', event: 'Webhook recebido (outro)', detail: 'event=' + (body && body.event || 'unknown') });
