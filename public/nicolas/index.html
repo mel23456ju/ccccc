@@ -241,7 +241,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     <span class="tag">DUVIDAS</span>
     <h2>Perguntas Frequentes</h2>
     <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para a cirurgia, medicamentos, internacao e cuidados do Nicolas.</div></div></div>
-    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim, o valor minimo e de R$ 30,00. Cada doacao faz diferenca para atingir a meta.</div></div></div>
+    <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim, o valor minimo e de R$ 1,00. Cada doacao faz diferenca para atingir a meta.</div></div></div>
     <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo e acompanhamento medico.</div></div></div>
     <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX.</div></div></div>
   </div>
@@ -269,6 +269,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <div class="modal-steps"><div class="stp on"><div class="stp-n">1</div> Valor</div><div class="stp-line"></div><div class="stp"><div class="stp-n">2</div> Pix</div></div>
       <div class="modal-body">
         <div class="vals">
+          <button class="vbtn" data-v="20" onclick="escolher(20,this)">R$ 20</button>
           <button class="vbtn" data-v="30" onclick="escolher(30,this)">R$ 30</button>
           <button class="vbtn pop" data-v="50" onclick="escolher(50,this)">R$ 50</button>
           <button class="vbtn" data-v="100" onclick="escolher(100,this)">R$ 100</button>
@@ -314,7 +315,7 @@ function showStep(id){document.querySelectorAll('.m-step').forEach(function(s){s
 function irStep1(){showStep('step1')}
 function escolher(v,btn){valor=v;document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});if(btn)btn.classList.add('sel');var c=document.getElementById('customVal');if(c)c.value=''}
 function limparSel(){valor=null;document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')})}
-function gerarPix(){var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;var v=valor;if(cv>0)v=cv;if(!v||v<=0){alert('Selecione ou digite um valor.');return}if(v<30){alert('Valor minimo: R$ 30,00.');return}if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}valor=v;document.getElementById('step2Amount').textContent=fmt(v);document.getElementById('extraCheck').checked=false;showStep('step2')}
+function gerarPix(){var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;var v=valor;if(cv>0)v=cv;if(!v||v<=0){alert('Selecione ou digite um valor.');return}if(v<1){alert('Valor minimo: R$ 1,00.');return}if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}valor=v;document.getElementById('step2Amount').textContent=fmt(v);document.getElementById('extraCheck').checked=false;showStep('step2')}
 function confirmarPix(){var v=valor;var extra=document.getElementById('extraCheck').checked;if(extra)v=Math.round((v+4.99)*100)/100;var telefone='+5511000000000';ttq.track('InitiateCheckout',{content_type:'product',content_id:'nicolas',content_name:'Doacao Nicolas',value:v,currency:'BRL'});document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});document.getElementById('loading').style.display='flex';var params=new URLSearchParams(window.location.search);var utm='';['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){var val=params.get(k);if(val)utm+='&'+k+'='+encodeURIComponent(val)});var url='/api/gerarpix?caso=nicolas&amount='+v+'&nome='+encodeURIComponent('Doador Anonimo')+'&telefone='+encodeURIComponent(telefone)+utm;setTimeout(function(){window.location.href=url},600)}
 document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('click',function(){var item=this.parentElement,resp=item.querySelector('.faq-a'),open=item.classList.contains('on');document.querySelectorAll('.faq-item.on').forEach(function(i){i.classList.remove('on');var r=i.querySelector('.faq-a');if(r)r.style.maxHeight='0'});if(!open&&resp){item.classList.add('on');resp.style.maxHeight=resp.scrollHeight+'px'}})});
 (function(){var dock=document.getElementById('dock'),hero=document.getElementById('btnHero');if(!dock||!hero)return;if('IntersectionObserver' in window)new IntersectionObserver(function(e){dock.classList.toggle('on',!e[0].isIntersecting)},{threshold:0}).observe(hero)})();
