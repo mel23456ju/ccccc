@@ -1,15 +1,48 @@
 var fetch = require('node-fetch');
+var fs = require('fs');
+var path = require('path');
 
+var LOG_FILE = path.join('/tmp', 'cc1-logs.jsonl');
 var LOGS = global.__CC1_LOGS = global.__CC1_LOGS || [];
 var MAX_LOGS = 500;
+var loaded = global.__CC1_LOADED || false;
+
+function loadFromDisk() {
+  if (loaded) return;
+  try {
+    if (fs.existsSync(LOG_FILE)) {
+      var lines = fs.readFileSync(LOG_FILE, 'utf8').trim().split('\n').filter(Boolean);
+      var diskLogs = lines.map(function(l) { try { return JSON.parse(l); } catch(e) { return null; } }).filter(Boolean);
+      if (diskLogs.length > 0 && LOGS.length === 0) {
+        diskLogs.reverse();
+        for (var i = 0; i < diskLogs.length && LOGS.length < MAX_LOGS; i++) {
+          LOGS.push(diskLogs[i]);
+        }
+      }
+    }
+  } catch(e) {}
+  global.__CC1_LOADED = true;
+  loaded = true;
+}
+
+function saveToDisk(entry) {
+  try {
+    fs.appendFileSync(LOG_FILE, JSON.stringify(entry) + '\n');
+  } catch(e) {}
+}
 
 function addLog(entry) {
+  loadFromDisk();
   entry.timestamp = new Date().toISOString();
   LOGS.unshift(entry);
   if (LOGS.length > MAX_LOGS) LOGS.length = MAX_LOGS;
+  saveToDisk(entry);
+  console.log('[CC1-LOG]', JSON.stringify(entry));
 }
 
 module.exports = async function handler(req, res) {
+  loadFromDisk();
+
   if (req.method === 'POST') {
     var body = req.body || {};
     if (body.action === 'add') {
@@ -18,6 +51,7 @@ module.exports = async function handler(req, res) {
     }
     if (body.action === 'clear') {
       LOGS.length = 0;
+      try { fs.writeFileSync(LOG_FILE, ''); } catch(e) {}
       return res.status(200).json({ ok: true, cleared: true });
     }
     return res.status(400).json({ error: 'action invalida' });
@@ -61,7 +95,7 @@ module.exports = async function handler(req, res) {
   html += '.refresh{position:fixed;bottom:16px;right:16px;padding:10px 20px;background:#1f6feb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold}';
   html += '</style></head><body>';
   html += '<h1>CC1 Logs - Coracao Solidario</h1>';
-  html += '<div class="stats">Total: ' + LOGS.length + ' logs | Mostrando: ' + filtered.length + ' | Max: ' + MAX_LOGS + '</div>';
+  html += '<div class="stats">Total: ' + LOGS.length + ' logs | Mostrando: ' + filtered.length + ' | Max: ' + MAX_LOGS + ' | Persistente: /tmp</div>';
   html += '<div class="filters">';
   html += '<a href="/api/logs"' + (!type ? ' class="active"' : '') + '>Todos</a>';
   html += '<a href="/api/logs?type=pix_gerado"' + (type === 'pix_gerado' ? ' class="active"' : '') + '>PIX Gerado</a>';
