@@ -1,8 +1,8 @@
 var fetch = require('node-fetch');
 
 var GH_TOKEN = process.env.GH_TOKEN;
-var GH_REPO = 'mel23456ju/ccccc';
-var GH_FILE = 'data/funnel.json';
+var GH_REPO = 'mel23456ju/cc1-data';
+var GH_FILE = 'funnel.json';
 var GH_API = 'https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_FILE;
 var GH_HEADERS = { 'Authorization': 'token ' + GH_TOKEN, 'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'CC1-Funnel' };
 
