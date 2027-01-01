@@ -33,6 +33,7 @@ module.exports = async function handler(req, res) {
 
   if (req.method === 'POST') {
     var body = req.body || {};
+    if (typeof body === 'string') { try { body = JSON.parse(body); } catch(e) { body = {}; } }
     var evt = {
       ts: new Date().toISOString(),
       event: body.event || '',

@@ -332,7 +332,7 @@ var P=new URLSearchParams(window.location.search);
 function tk(evt,extra){
   var d={event:evt,caso:CASO,uid:UID,utm_source:P.get('utm_source')||'',utm_campaign:P.get('utm_campaign')||'',utm_medium:P.get('utm_medium')||''};
   if(extra)for(var k in extra)d[k]=extra[k];
-  navigator.sendBeacon('/api/funnel',JSON.stringify(d));
+  fetch('/api/funnel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}).catch(function(){});
 }
 tk('page_view');
 document.querySelectorAll('.js-modal,.cta').forEach(function(b){b.addEventListener('click',function(){tk('modal_open')})});
