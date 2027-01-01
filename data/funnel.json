@@ -5,7 +5,7 @@
     "value_select": 0,
     "step2_view": 0,
     "pix_click": 0,
-    "pix_gerado": 4,
+    "pix_gerado": 5,
     "payment": 1
   },
   "by_caso": {
@@ -60,7 +60,7 @@
       "value_select": 0,
       "step2_view": 0,
       "pix_click": 0,
-      "pix_gerado": 0,
+      "pix_gerado": 1,
       "payment": 0
     },
     "giliane": {
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T12:49:30.847Z"
+  "updated": "2027-01-01T12:49:34.486Z"
 }
