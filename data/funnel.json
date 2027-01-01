@@ -2,7 +2,7 @@
   "counts": {
     "page_view": 42,
     "modal_open": 19,
-    "value_select": 12,
+    "value_select": 13,
     "step2_view": 32,
     "pix_click": 0,
     "pix_gerado": 8,
@@ -21,7 +21,7 @@
     "felipe": {
       "page_view": 0,
       "modal_open": 1,
-      "value_select": 0,
+      "value_select": 1,
       "step2_view": 0,
       "pix_click": 0,
       "pix_gerado": 0,
@@ -82,5 +82,5 @@
       "payment": 0
     }
   },
-  "updated": "2027-01-01T13:10:53.104Z"
+  "updated": "2027-01-01T13:10:54.412Z"
 }
