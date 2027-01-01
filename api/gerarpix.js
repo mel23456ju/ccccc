@@ -115,17 +115,8 @@ module.exports = async function handler(req, res) {
         correlationID: corrId,
         comment: nome,
         additionalInfo: [
-          { key: 'Pagador', value: nome },
-          { key: 'ip', value: clientIp || 'unknown' },
-          { key: 'ua', value: clientUA || 'unknown' },
-          { key: 'caso', value: caso || 'donation' },
-          { key: 'utm_source', value: req.query.utm_source || req.query.src || 'direct' }
-        ].concat(
-          (req.query.utm_campaign ? [{ key: 'utm_campaign', value: req.query.utm_campaign }] : []),
-          (req.query.utm_medium ? [{ key: 'utm_medium', value: req.query.utm_medium }] : []),
-          (req.query.utm_content ? [{ key: 'utm_content', value: req.query.utm_content }] : []),
-          (req.query.utm_term ? [{ key: 'utm_term', value: req.query.utm_term }] : [])
-        ),
+          { key: 'Pagador', value: nome }
+        ],
         callbackUrl: 'https://futuroconstruir.online/api/check-status'
       })
     });
