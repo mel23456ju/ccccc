@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
   }
 
   var amountCents = Math.round(amount * 100);
-  var corrId = 'tx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
+  var corrId = caso + '_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
   var nome = nomeAleatorio();
   var clientIp = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   var clientUA = req.headers['user-agent'] || '';

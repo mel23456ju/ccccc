@@ -61,9 +61,9 @@ module.exports = async function handler(req, res) {
     if (body && body.event === 'OPENPIX:CHARGE_COMPLETED' && body.charge) {
       var amt = (body.charge.value || 0) / 100;
       var cid = body.charge.correlationID || body.charge.identifier || '';
-      var userIp = getInfo(body.charge, 'ip');
-      var userUa = getInfo(body.charge, 'ua');
-      var caso = getInfo(body.charge, 'caso') || 'donation';
+      var userIp = getInfo(body.charge, 'ip') || (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || '0.0.0.0';
+      var userUa = getInfo(body.charge, 'ua') || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+      var caso = getInfo(body.charge, 'caso') || (cid.indexOf('_') > -1 ? cid.split('_')[0] : '') || 'donation';
       console.log('Webhook received: ' + cid + ' amt=' + amt + ' caso=' + caso);
 
       addLog({ type: 'webhook', event: 'CHARGE_COMPLETED recebido', correlationID: cid, amount: amt, caso: caso, detail: 'Webhook Woovi: pagamento confirmado | ip=' + userIp });
