@@ -136,7 +136,8 @@ module.exports = async function handler(req, res) {
     var qrUrl = data.charge.qrCodeImage || ('https://quickchart.io/qr?size=300&text=' + encodeURIComponent(pixCode));
     var chargeId = data.charge.identifier || corrId;
 
-    addLog({ type: 'pix_gerado', event: 'PIX criado com sucesso', correlationID: corrId, caso: caso, amount: amount, detail: 'chargeId=' + chargeId + ' | nome=' + nome + ' | ip=' + clientIp });
+    var utmLog = 'src=' + (req.query.utm_source || req.query.src || 'direct') + ' | camp=' + (req.query.utm_campaign || '') + ' | med=' + (req.query.utm_medium || '') + ' | cont=' + (req.query.utm_content || '') + ' | term=' + (req.query.utm_term || '');
+    addLog({ type: 'pix_gerado', event: 'PIX criado com sucesso', correlationID: corrId, caso: caso, amount: amount, detail: 'chargeId=' + chargeId + ' | nome=' + nome + ' | ip=' + clientIp + ' | ' + utmLog });
 
     fetch('https://futuroconstruir.online/api/funnel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'pix_gerado', caso: caso, value: amount, uid: corrId }) }).catch(function(){});
 
