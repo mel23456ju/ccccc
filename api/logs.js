@@ -1,61 +1,64 @@
 var fetch = require('node-fetch');
-var fs = require('fs');
-var path = require('path');
 
-var LOG_FILE = path.join('/tmp', 'cc1-logs.jsonl');
-var LOGS = global.__CC1_LOGS = global.__CC1_LOGS || [];
+var GH_TOKEN = process.env.GH_TOKEN;
+var GH_REPO = 'mel23456ju/cc1-data';
+var GH_FILE = 'logs.json';
+var GH_API = 'https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_FILE;
+var GH_HEADERS = { 'Authorization': 'token ' + GH_TOKEN, 'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'CC1-Logs' };
 var MAX_LOGS = 500;
-var loaded = global.__CC1_LOADED || false;
 
-function loadFromDisk() {
-  if (loaded) return;
+async function readGH() {
   try {
-    if (fs.existsSync(LOG_FILE)) {
-      var lines = fs.readFileSync(LOG_FILE, 'utf8').trim().split('\n').filter(Boolean);
-      var diskLogs = lines.map(function(l) { try { return JSON.parse(l); } catch(e) { return null; } }).filter(Boolean);
-      if (diskLogs.length > 0 && LOGS.length === 0) {
-        diskLogs.reverse();
-        for (var i = 0; i < diskLogs.length && LOGS.length < MAX_LOGS; i++) {
-          LOGS.push(diskLogs[i]);
-        }
-      }
-    }
-  } catch(e) {}
-  global.__CC1_LOADED = true;
-  loaded = true;
+    var r = await fetch(GH_API, { headers: GH_HEADERS });
+    if (r.status === 404) return { data: [], sha: null };
+    var j = await r.json();
+    var content = Buffer.from(j.content, 'base64').toString('utf8');
+    return { data: JSON.parse(content), sha: j.sha };
+  } catch(e) {
+    return { data: [], sha: null };
+  }
 }
 
-function saveToDisk(entry) {
-  try {
-    fs.appendFileSync(LOG_FILE, JSON.stringify(entry) + '\n');
-  } catch(e) {}
-}
-
-function addLog(entry) {
-  loadFromDisk();
-  entry.timestamp = new Date().toISOString();
-  LOGS.unshift(entry);
-  if (LOGS.length > MAX_LOGS) LOGS.length = MAX_LOGS;
-  saveToDisk(entry);
-  console.log('[CC1-LOG]', JSON.stringify(entry));
+async function writeGH(data, sha) {
+  var body = { message: 'update logs', content: Buffer.from(JSON.stringify(data)).toString('base64') };
+  if (sha) body.sha = sha;
+  body.committer = { name: 'CC1 Bot', email: 'bot@cc1.app' };
+  var r = await fetch(GH_API, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, GH_HEADERS), body: JSON.stringify(body) });
+  return r.ok;
 }
 
 module.exports = async function handler(req, res) {
-  loadFromDisk();
-
   if (req.method === 'POST') {
     var body = req.body || {};
-    if (body.action === 'add') {
-      addLog(body.entry || {});
-      return res.status(200).json({ ok: true, total: LOGS.length });
+    if (body.action === 'add' && body.entry) {
+      body.entry.timestamp = new Date().toISOString();
+      console.log('[CC1-LOG]', JSON.stringify(body.entry));
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try {
+          var gh = await readGH();
+          var logs = gh.data;
+          if (!Array.isArray(logs)) logs = [];
+          logs.unshift(body.entry);
+          if (logs.length > MAX_LOGS) logs.length = MAX_LOGS;
+          var ok = await writeGH(logs, gh.sha);
+          if (ok) return res.status(200).json({ ok: true, total: logs.length });
+        } catch(e) {}
+      }
+      return res.status(200).json({ ok: true });
     }
     if (body.action === 'clear') {
-      LOGS.length = 0;
-      try { fs.writeFileSync(LOG_FILE, ''); } catch(e) {}
+      try {
+        var gh = await readGH();
+        await writeGH([], gh.sha);
+      } catch(e) {}
       return res.status(200).json({ ok: true, cleared: true });
     }
     return res.status(400).json({ error: 'action invalida' });
   }
+
+  var gh = await readGH();
+  var LOGS = gh.data;
+  if (!Array.isArray(LOGS)) LOGS = [];
 
   var filter = (req.query.filter || '').toLowerCase();
   var limit = parseInt(req.query.limit) || 50;
@@ -77,7 +80,7 @@ module.exports = async function handler(req, res) {
   }
 
   var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
-  html += '<title>CC1 Logs - Coracao Solidario</title>';
+  html += '<title>CC1 Logs</title>';
   html += '<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:monospace;background:#0d1117;color:#c9d1d9;padding:16px}';
   html += 'h1{color:#58a6ff;margin-bottom:8px;font-size:1.3rem}';
   html += '.stats{color:#8b949e;margin-bottom:16px;font-size:.85rem}';
@@ -94,8 +97,8 @@ module.exports = async function handler(req, res) {
   html += '.empty{text-align:center;padding:40px;color:#8b949e}';
   html += '.refresh{position:fixed;bottom:16px;right:16px;padding:10px 20px;background:#1f6feb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold}';
   html += '</style></head><body>';
-  html += '<h1>CC1 Logs - Coracao Solidario</h1>';
-  html += '<div class="stats">Total: ' + LOGS.length + ' logs | Mostrando: ' + filtered.length + ' | Max: ' + MAX_LOGS + ' | Persistente: /tmp</div>';
+  html += '<h1>CC1 Logs</h1>';
+  html += '<div class="stats">Total: ' + LOGS.length + ' logs | Mostrando: ' + filtered.length + ' | Persistente: GitHub</div>';
   html += '<div class="filters">';
   html += '<a href="/api/logs"' + (!type ? ' class="active"' : '') + '>Todos</a>';
   html += '<a href="/api/logs?type=pix_gerado"' + (type === 'pix_gerado' ? ' class="active"' : '') + '>PIX Gerado</a>';
@@ -108,7 +111,7 @@ module.exports = async function handler(req, res) {
   html += '</div>';
 
   if (filtered.length === 0) {
-    html += '<div class="empty">Nenhum log encontrado.<br>Os logs aparecem quando alguem gera um PIX ou faz um pagamento.</div>';
+    html += '<div class="empty">Nenhum log encontrado.</div>';
   }
 
   for (var i = 0; i < filtered.length; i++) {
@@ -131,6 +134,3 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   return res.status(200).send(html);
 };
-
-module.exports.addLog = addLog;
-module.exports.LOGS = LOGS;
